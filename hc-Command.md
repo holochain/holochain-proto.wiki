@@ -1,5 +1,5 @@
 
-## Command Line Help
+# hc command line holochain service app reference
 
 ## hc --help
 To get help from the command line, type ```$ hc --help```
