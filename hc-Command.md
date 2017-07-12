@@ -13,7 +13,7 @@ USAGE:
    hc [global options] command [command options] [arguments...]
 
 VERSION:
-   0.0.3 (holochain 4)
+   0.0.6 (holochain 12)
 
 COMMANDS:
      init, i           bootstrap the holochain service
@@ -23,9 +23,10 @@ COMMANDS:
      web, serve, w     serve a chain to the web on localhost:<port> (defaults to 3141)
      call, ca          call an exposed function
      dump, d           display a text dump of a chain
+     dht               display a text dump of an app's dht
      join, c           joins a holochain by copying an instance from a source and generating genesis blocks
      reset, r          reset a chain. Warning this destroys all chain data!
-     seed              seed calculates DNA hashes and builds DNA file without generating genesis entries.  Useful only for testing and development.
+     seed              seed calculates DNA hash and builds DNA file without generating genesis entries.  Useful only for testing and development.
      status, s         display information about installed chains
      template, dev, t  generate a configuration file template suitable for editing
      help, h           Shows a list of commands or help for one command
@@ -36,7 +37,6 @@ GLOBAL OPTIONS:
    --verbose, -V  verbose output
    --help, -h     show help
    --version, -v  print the version
-
 ```
 You can also get help on any of the sub-commands by calling hc help structured like this: ```hc <command> help```
 
@@ -76,7 +76,7 @@ installed holochains:
      escrow <not-started>  
      flack Qm9yPX4cX3hA9DNkx6kNjdKRmPLdDZeJrPcWChpLv6X7PG
 ```
-## hc test <HOLOCHAIN_NAME>
+## hc test <HOLOCHAIN_NAME>  (deprecated: will be moved to hcdev command)
 This command runs the test harness for the specified holochain
 
 ``` hc test <HOLOCHAIN_NAME> ```
@@ -84,7 +84,7 @@ This command runs the test harness for the specified holochain
 ## hc serve <HOLOCHAIN NAME>
 Launch UI services via web socket to exposed application functions. By default, the browser services are only available via localhost.
 
-## hc call <fn_name>
+## hc call <fn_name> (deprecated: will be moved to hcdev command)
 Call an exposed function from the hc command line instead of a web socket / browser UI.
 
 ## hc bs
@@ -93,5 +93,5 @@ Contact a bootstrap server specified in the chain's DNA to notify of your existe
 ## hc dump <chain_name>
 Display all the contents of the specified personal chain
 
-## hc dev
+## hc dev (deprecated: will be moved to hcdev command)
 Secret undocumented developer feature which generates a skeletal holochain app to start developing with.
