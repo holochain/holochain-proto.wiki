@@ -33,6 +33,7 @@
 
 #### Command Line
  - ['hc' Command line usage](hc-Command)
+ - ['hcdev' Command line usage](hcdev-Command)
  - [File Locations](File-Locations)
 
 #### Practices & Protocols
