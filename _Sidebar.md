@@ -32,6 +32,7 @@
  - [Docker "Runtime" for an app](docker-app-runtime)
 
 #### Command Line Tools
+ - [Overview](command-line-tools)
  - ['hcadmin' Command line usage](hcadmin-Command)
  - ['hcd' Command line usage](hcd-Command)
  - ['hcdev' Command line usage](hcdev-Command)
