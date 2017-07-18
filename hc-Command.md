@@ -1,6 +1,8 @@
 
 # hc command line holochain service app reference
 
+# This command has been deprecated
+
 ## hc --help
 To get help from the command line, type ```$ hc --help```
 
