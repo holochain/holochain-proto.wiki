@@ -71,11 +71,11 @@ Starts running the the application and launches UI services via web socket to ex
 
 Dumps the contents of the chain or dht.  This command only makes sense to use after you have run a stand-alone test, or after you have been doing manual tests using `hcdev web`.  You can dump the chain data with:
 
-```hcdev dump --chain``
+```hcdev dump --chain```
 
 and the DHT data with:
 
-```hcdev dump --dht``
+```hcdev dump --dht```
 
 ## Notes
 
