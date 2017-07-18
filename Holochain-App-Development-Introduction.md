@@ -1,5 +1,7 @@
 # Holochain App Development
 
+> NOTE: this file is out of date as we are migrating the tools from scripts to a [command-line tool suite](command-line-tools)
+
 Holochain applications are
 
 The development life-cycle of a Holochain app:
