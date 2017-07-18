@@ -31,8 +31,9 @@
  - [Dockerfiles: How and Why](dayzeerationale)
  - [Docker "Runtime" for an app](docker-app-runtime)
 
-#### Command Line
- - ['hc' Command line usage](hc-Command)
+#### Command Line Tools
+ - ['hcadmin' Command line usage](hcadmin-Command)
+ - ['hcd' Command line usage](hc-Command)
  - ['hcdev' Command line usage](hcdev-Command)
  - [File Locations](File-Locations)
 
