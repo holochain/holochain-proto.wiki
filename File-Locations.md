@@ -6,11 +6,7 @@ So what junk does holochain put on your computer and where does it put it?
 
 This should set up a directory for go programs at ```~/go``` and when you install the holochain program by typing ```go get github.com/metacurrency/holochain``` it will automatically install in subdirectories of the same name. It will also automatically grab other dependencies and install them in their respective paths under ```~/go```.
 
-There will be a subdirectory for the [command line shell](hc-Command) for interacting with the holochain program at ```cmd/hc```. If you're an early stage user of holochain, you may need to update your hc command by changing to this subdirector and typing: ```go install```. This should rebuild the hc command and install it in the path for go executables at ```~/go/bin```.
-
-**Holochain:** In your user directory a new (invisible) directory should have been created called ```.holochain```. You can go to it by typing ```cd ~/.holochain```
-
- Subdirectory for each holochain named with the chain name with these contents:
+The [command line tools](command-line-tools) suite store chain data by default in the `~/.holochain` directory which gets created by holochain system initialization command `hcadmin init`.  Each holochain is stored in a subdirectory inside that directory and will have the following format:
 
  Name | Description
  ----:|:----------
@@ -22,6 +18,11 @@ db/chain.db | This is your local hashchain that you sign new entries to as you c
 db/dht.db | This is your node's DHT store.  It is a key-value store powered by [buntdb](https://github.com/tidwall/buntdb)
 ui  | This is the directory where you'll find user interface files (HTML, CSS, JavaScript, etc.) You can install additional UX/UI systems or components by dropping them into sub-directories here.
 test | This directory contains your [application tests](App-Testing).
+
+Additionally the `.holochain` directory you should see the following files:
+- `agent.txt`: the agent-id-string you used with the `hcadmin init` command
+- `priv.key`: the default private key used by applications as your agent identity
+- `system.conf`: a configuration file for some system-wide default values
 
 ### Mac
 Probably same as Linux... We'll need to check and update this. Can someone help us out here?  @haizop ? @matthewjosef ?
