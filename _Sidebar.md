@@ -33,7 +33,7 @@
 
 #### Command Line Tools
  - ['hcadmin' Command line usage](hcadmin-Command)
- - ['hcd' Command line usage](hc-Command)
+ - ['hcd' Command line usage](hcd-Command)
  - ['hcdev' Command line usage](hcdev-Command)
  - [File Locations](File-Locations)
 
