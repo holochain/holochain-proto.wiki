@@ -8,7 +8,7 @@ The fields to be specified in the DNA file are as follows:
  : An integer value describing the version of this DNA file.
 
 **UUID**
- : A UUID, (which the system auto-generates when you clone existing code) to make sure your new holochain is unique and doesn't accidentally collide with the holochain whose code you are cloning. For example, you can clone the DNA of a chat team you are a part of, and the fact that we generate a new UUID for you, will keep you from accidentally creating a new chat team in the same data-space/DHT as your old one. NOTE: If you are not trying to create a new clone, use `hc join` instead of `hc clone`.
+ : A UUID, make sure your new holochain is unique and doesn't accidentally collide with the holochain whose code you have cloned. For example, if you want to create a new and different instance of a chat application, you can clone the DNA of a chat, and the fact that we generate a new UUID for you, will keep you from accidentally creating a new chat team in the same data-space/DHT as your old one.  Thus, when creating a new app, you should use the `hcdev init --clone <source-app>` rather than simply copying the files manually.
 
 **Name**
  : A string value of the name of the application. It is best to edit this if you are cloning an existing chain to serve a new purpose. For example, if you want to create a new slack team, what is the new team called?
