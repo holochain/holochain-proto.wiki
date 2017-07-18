@@ -50,10 +50,12 @@ A holochain application directory (with the test directory expanded) should look
 ### Single-node tests
 Assuming your current working directory is `my_app` you can run all the single-node tests (test/*.json) with this command:
     
-    ```bash
-    hc clone -force . my_app  && hc test my_app
-    ```
-This command overwrites my_app in your .holochain directory with a new copy of your app, and then finds all the `.json` extension files in the top level of the `test` directory and runs them in a random order.
+```
+hcdev test
+```
+This command loads a new copy of my_app in the `~/.holochaindev` directory, and then finds all the `.json` extension files in the top level of the `test` directory and runs them in a random order.
+
+You can run a single test file with: `hcdev test <test-name` (note you don't need the .json) extension.
 
 ### Muilt-node tests (scenarios)
 
@@ -61,10 +63,9 @@ Multi-node tests are can be though of as a scenario with a number of roles, wher
 
 To run a mulit-node scenario test, use this command:
 
-    ```bash
-    holochain.app.testScenario <your-scenario-directory-name-here>
-    ```
-
+```
+hcdev test <your-scenario-directory-name-here>
+```
 [Video showing tests being run](https://youtu.be/K1GPYY4imt0) (doesn't open new tab, maybe ctrl-click or w/e)
 
 Each test/scenario sub-directory should contain one test file for each role required to model the test. The Script requires the name of the scenario directory [my_app/test/\<scenarioName\>] as a parameter. Test filenames are automatically discovered.
