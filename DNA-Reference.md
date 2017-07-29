@@ -19,10 +19,10 @@ The fields to be specified in the DNA file are as follows:
 **Properties**
  : A hashmap of app defined strings that are available to the app via the `property` function.  This is especially useful for applications that will be cloned and customized.
 
-## Zomes 
-A holochain application may be broken into different functional domains called Zomes. In keeping with the biological language of DNA and the different Nuclei as the virtual machines that run the DNA code, it seemed appropriate to think of these as Chromosomes (which is way to long to type, so we went with zomes). One example of why you might have different zomes, is that you may be mashing a few different holochain apps together into a new unified holochain app. Each of those previously separate apps, could be a Zome in your new app.
+## Zomes
+A holochain application may be broken into different functional domains called Zomes. In keeping with the biological language of DNA and the different Ribosomes as the virtual machines that run the DNA code, it seemed appropriate to think of these functional units as Chromosomes (which is way to long to type, so we went with zomes). One example of why you might have different zomes, is that you may be mashing a few different holochain apps together into a new unified holochain app. Each of those previously separate apps, could be a Zome in your new app.  Additionally they are unit of composition as they can be easily mixed-in to applications when they are being built, like code libraries.
 
-Each Zomes section contains some basic info about the Zome (Name, Description, NucleusType, Code (filename), Hash of that file, etc), as well as identifying what entry types (data structures) are used within this Zome, and what functions in this zome are available for calling from UIs or other Zomes.
+Each Zomes section contains some basic info about the Zome (Name, Description, RibosomeType, Code (filename), Hash of that file, etc), as well as identifying what entry types (data structures) are used within this Zome, and what functions in this zome are available for calling from UIs or other Zomes.
 
 **Name**
  : (string) Name of the Zome (What functionality is this part of your application managing?) Please don't put spaces in the Zome name, we'll probably remove them, but haven't implemented this yet.
@@ -30,7 +30,7 @@ Each Zomes section contains some basic info about the Zome (Name, Description, N
 **Description**
  : (string) Description of the functionality/features being managed within this Zome.
 
-**NucleusType**
+**RibosomeType**
  : (string) Which virtual machine should be used to process the code in this Zome? Valid values are: JavaScript, Lisp, (and as we build them: Ruby, Lua, etc.)
 
 **CodeFile**
@@ -41,10 +41,10 @@ Each Zomes section contains some basic info about the Zome (Name, Description, N
 The functions that are used inside this Zome that you want to expose to be callable by some other part of the holochain system (such as a web UI, or accessible to another Zome)
 
 **Name**
- : (string) Function Name 
+ : (string) Function Name
 
 **CallingType**
- : (string) How are parameters structured when passed to this function, as well as how the results are returned. Options: "string" or "json" 
+ : (string) How are parameters structured when passed to this function, as well as how the results are returned. Options: "string" or "json"
 
 ### Zomes.Entries     [ ]EntryDef
 Inside a Zome section A list of Zome entries, for each zome which may include the following:
@@ -72,7 +72,7 @@ Settings for DHT behaviors and requirements specific to your application. (STATU
 ### Not Implemented:
 
 **NeighborhoodSize**
- : (integer) Establishes minimum online redundancy targets for data, and size of peer sets for sync gossip. A neighborhood size of ZERO means no sharding (every node syncs all data with every other node). ONE means you are running this as a centralized application and gossip is turned OFF. For most applications we recommend neighborhoods no smaller than 8 for nearness or 32 for hashmask sharding. 
+ : (integer) Establishes minimum online redundancy targets for data, and size of peer sets for sync gossip. A neighborhood size of ZERO means no sharding (every node syncs all data with every other node). ONE means you are running this as a centralized application and gossip is turned OFF. For most applications we recommend neighborhoods no smaller than 8 for nearness or 32 for hashmask sharding.
 
 **ShardingMethod**
  : Identifier for sharding method (none, XOR, hashmask, other nearness algorithms?, etc.)
@@ -81,7 +81,7 @@ Settings for DHT behaviors and requirements specific to your application. (STATU
  : (integer) Maximum number of results to return on a GetLinks query to keep computation and traffic to a reasonable size. You need to break these result sets into multiple "pages" of results retrieve more.
 
 **ValidationTimeout**
- : (integer) Time period in seconds, until data that needs to be validated against a source remains "alive" to keep trying to get validation from that source. If someone commits something and then goes offline, how long do they have to come back online before DHT sync requests consider that data invalid? 
+ : (integer) Time period in seconds, until data that needs to be validated against a source remains "alive" to keep trying to get validation from that source. If someone commits something and then goes offline, how long do they have to come back online before DHT sync requests consider that data invalid?
 
 **PeerTimeout**
  : (integer) Time period in seconds, until a node drops a peer from its neighborhood list for failing to respond to gossip requests.

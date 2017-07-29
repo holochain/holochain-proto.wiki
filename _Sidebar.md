@@ -14,8 +14,8 @@
  - [Application Overview](Holochain-Application-Overview)
  - [Getting Started](Holochain-App-Development-Introduction)
  - [DNA Reference](DNA-Reference)
- - [Nucleus Reference](App-Development-API)
- - [Test Driven App Development](App-Testing) 
+ - [API Reference](App-Development-API)
+ - [Test Driven App Development](App-Testing)
  - [Source Chain Operations (Personal Data)](Chain-Operations)
  - [DHT Operations (Shared Data)](DHT-Operations)
  - [Building in Lisp](Building-in-Lisp)
@@ -42,7 +42,7 @@
  - [Development Protocols](Development-Protocols)
  - [Documentation Protocols](Documentation-Protocols)
 
-#### Meta Rationales / Design documentation 
+#### Meta Rationales / Design documentation
  - [use cases for dockerfiles](Dockerfile-Design-by-Use-Case)
 
 #### Dev pages, need integrating into the wiki

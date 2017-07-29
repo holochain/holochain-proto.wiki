@@ -1,9 +1,9 @@
-All Nuclei types provide access to the same Holochain API, which consists in a set of functions that allow you as a Holochain app developer to commit entries to your chain, put or get data from the DHT, and expose calls to a UI.  
+All Ribosome types provide access to the same Holochain API, which consists in a set of functions that allow you as a Holochain app developer to commit entries to your chain, put or get data from the DHT, and expose calls to a UI.
 
 ## Pre-Registered Values
 
-There are two kinds of values that are available to your application, system globals and app specific values. 
-  They are displayed below using the dot notation used in JavaScript.  **To access these values in the Lisp nucleus** replace the dots with underscores (so `App.DNA.Hash` becomes `App_DNA_Hash`).
+There are two kinds of values that are available to your application, system globals and app specific values.
+  They are displayed below using the dot notation used in JavaScript.  **To access these values in the Lisp ribosome** replace the dots with underscores (so `App.DNA.Hash` becomes `App_DNA_Hash`).
 
 ### System Globals and Constants
  - **`HC.Version`** Returns the version of the Holochain software
@@ -64,7 +64,7 @@ Sends a message to a node.  The return value of this function will be what ever 
 ### `receive <from> <message>`
 This function will get called by the system when a message is received by a node.  The return value of the function will be sent back to the sender and will be the result of the `send` function that sent the message.
 
-## Functions for DHT query 
+## Functions for DHT query
 
 ### `get <hash> [<options>]`
 
@@ -72,7 +72,7 @@ Retrieves `<hash>` from the DHT.  Options is a hash map of modifiers about how/w
 
 - `StatusMask: <int>` determines which status entries to return.  You can use defined constants `HC.Status.Default/Live/Deleted/Modified/Rejected` as the `<int>` value.  If unspecified `<StatusMask>` will be assumed to be `Default` which is returns only live values entries resolving any modified entries.
 - `GetMask: <int>` determines what to return.  You can use defined constants `HC.GetMask.Default/Entry/EntryType/Sources/All`. If unspecified `<GetMaks>` will be assumed to be `Default` which is returns just the entry type.  If more than one element in the mask is chosen the result will be an object using the mask value as the key of all the chosen return types.
-- `Local: <boolean>` if true indicates that the get should return data only from the local chain, *NOT* from the DHT. 
+- `Local: <boolean>` if true indicates that the get should return data only from the local chain, *NOT* from the DHT.
 
 ### `getLink <base> <tag> [<options>]`
 
@@ -82,7 +82,7 @@ Retrieves a list of links tagged as `<tag>` on `<base>` from the DHT.  Options i
 
 ## Required Application Functions
 
-There are a few functions that you **must implement** in your app as the Nucleus will call them as a result of other operations.
+There are a few functions that you **must implement** in your app as the Ribosome will call them as a result of other operations.
 
 ### `genesis`
 This function is called during system genesis (from ```hc gen chain``` for example). It executes just after the initial genesis entries are committed to your chain (1st - DNA entry, 2nd Identity entry).  It enables you specify any additional operations you want performed when a person joins your holochain, for example, you may want to add some user/address/key information to the DHT to announce the presence of this new node.
@@ -129,18 +129,18 @@ Each one of the validate commands has a corresponding package building command t
 ### `validateDelPkg <entry-type>`
 ### `validateLinkPkg <entry-type>`
 
-Note that a `commit` action will trigger a call to validatePutPkg locally when committing happens as validateCommit must have the same data available to it as does validatePut. 
+Note that a `commit` action will trigger a call to validatePutPkg locally when committing happens as validateCommit must have the same data available to it as does validatePut.
 
 All these functions should simply return nil if the data required by their corresponding validation function is just the minimum default of the Entry and Header of the action. Otherwise these functions must return a "Package Request" object, which specifies what data to be sent to the validating node.
 
-So, for example, a JavaScript nucleus a package request function that indicates that the entire chain should be sent in the validation package, would look like this:
+So, for example, a JavaScript ribosome package request function that indicates that the entire chain should be sent in the validation package, would look like this:
 ```JavaScript
 function validatePutPkg(entry_type) {
   var req = {};
   req[HC.PkgReq.Chain]=HC.PkgReq.ChainOpt.Full;
   return req;
 }
-``` 
+```
 
 Or, if all that's needed is the headers of an entry types "foo" and "bar" the function would look like this:
 ```JavaScript

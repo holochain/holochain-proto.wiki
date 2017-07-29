@@ -7,7 +7,7 @@
  : An entity which operates with agency -- meaning a human or a program, which makes choices outside of whatever code is written into holochain.
 
 **Application Engine**
- : (a.k.a. Application Space) (See Nucleus)
+ : (a.k.a. Application Space) (See Nucleus & Ribosome)
 
 **Author**
  : The agent who originally created the information on their source chain / author chain.
@@ -52,7 +52,7 @@
  : A system whose integrity is maintained between ALL nodes of the network (see P2P).
 
 **DNA**
- : In the context of Holochains, this is the hash of instructions (app code and data schemas) that are valid to operate within that chain. In biology, it is the instructions coded into the nucleus of all the cells of an organism (DeoxyriboNucleic Acid).
+ : In the context of Holochains, this is the instructions (app code and data schemas) that are valid to operate within that chain. In biology, it is the instructions coded into the nucleus of all the cells of an organism (DeoxyriboNucleic Acid).
 
 **DPKI**
  : Distributed Public Key Infrastructure - A decentralized framework for matching public keys to addresses/users, which often supports other identity data management.
@@ -121,7 +121,7 @@
  : The address of a node in the DHT.
 
 **Nucleus**
- : Application Container implemented for a specific programming language.
+ : The Application Container for executing the instructions in the DNA of the Holochain application.  The DNA is split in "Zomes" (i.e. chromosome) that may be written in different programming languages.  The Nucleus contains language specific "Ribosomes" that provide a virtual machine for executing the DNA code.
 
 **P2P**
  : Peer-to-Peer: An approach to distributed system development where every peer is an equal to other peers and they coordinate in that manner.
@@ -140,6 +140,9 @@
 
 **Public Key**
  : A key known to all nodes in a cryptographic system that is used to encrypt a message.
+
+**Ribosome**
+ : A virtual machine that runs DNA code in a particular programming language.  Currently implemented are JavaScript and Lisp Ribosomes.
 
 **Schema**
  : A definition used to define what data can be used in a context, as well as some parameters for validating that data. (is it required, in a specific range, etc.)
@@ -190,4 +193,4 @@
  : A method in which one agent can prove to another agent that something is true, without having to expose additional information except that it is true.
 
 **Zome**
- : (as in Chromosome) Each Nucleus can contain multiple Zomes (for example, the JavaScript App Engine can contain multiple applications). All data elements committed to source chain or propagated on the DHT, comply with the data schema and validation rules of a particular Zome.
+ : (as in Chromosome) Each Nucleus can contain multiple Zomes that may have been mixed in when the Holochain application was written. All data elements committed to source chain or propagated on the DHT, comply with the data schema and validation rules of a particular Zome.
