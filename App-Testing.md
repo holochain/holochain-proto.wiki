@@ -3,12 +3,12 @@
 The holochain system includes a testing harness that allows you to test your application functions.  In addition we have build an integration harness that, using [docker-compose](https://docs.docker.com/compose/), simultaneously runs a set of tests in separate virtual nodes.  We strongly recommend using both these tools for application development.
 
 ### Test Files
-A test file is essentially set collection of function calls into your application with specified inputs and expected outputs, or error values.  A test file consists of an array of json test objects of the form:
+A test file is essentially a collection of function calls into your application with specified inputs and expected outputs, or error values.  A test file consists of an array of json test objects of the form:
 
 ```go
 [{
-    Convey: string      // a human readable description of the tests intent
-    Zome:   string      // the zome in which to find the function
+    Convey: string      // a human readable description of the test's intent
+    Zome:   string      // the zome in which to find the function (not necessary if test is in a zome test directory)
     FnName: string      // the application function to call
     Input:  string      // the function's input
     Output: string      // the expected output to match against (full match)
@@ -21,13 +21,6 @@ A test file is essentially set collection of function calls into your applicatio
  }
 ]
 ```
-#### Notes on the `Time` parameter:
-- if `Time` is null or 0, tests are executed in the order discovered in the test file
-- all other values of the `Time` parameter are used in multi-node testing to allow sufficient space for gossip operations between nodes on the DHT. 
-- to test a sequence of messages sent and received between holochain nodes, between 50 to 200 millis is required for message arrival.
-  - role1.json >> "send message, Time = 0"
-  - role2.json >> "check for message, Time = 100"
-- the 50 to 200 millis number works well within the test harness network. Tests crossing external networks may require much more time for messages to be delivered.
 
 ## Integrating tests into your holochain application
 A holochain application directory (with the test directory expanded) should look something like this:
@@ -49,17 +42,17 @@ A holochain application directory (with the test directory expanded) should look
 
 ### Single-node tests
 Assuming your current working directory is `my_app` you can run all the single-node tests (test/*.json) with this command:
-    
+
 ```
 hcdev test
 ```
-This command loads a new copy of my_app in the `~/.holochaindev` directory, and then finds all the `.json` extension files in the top level of the `test` directory and runs them in a random order.
+This command loads a new copy of my_app into the `~/.holochaindev` directory, and then finds all the `.json` extension files in the `test` directories and runs them in a random order.  Not that this doesn't run the test files in the scenario directories, only the top-level test files.
 
-You can run a single test file with: `hcdev test <test-name` (note you don't need the .json) extension.
+You can run a single test file with: `hcdev test <test-name>` (note you don't need the .json) extension.
 
 ### Muilt-node tests (scenarios)
 
-Multi-node tests are can be though of as a scenario with a number of roles, where each role represents one node in the multi-node test, and is defined by a test file in the scenario sub-directory.
+Multi-node tests are can be though of as a scenario with a number of roles, where each role represents one node in the multi-node test, and is defined by a test file in the scenario sub-directory. To run multi-node scenario tests you must first have [installed docker and docker-compose](Docker-Installation-for-Developers).
 
 To run a mulit-node scenario test, use this command:
 
@@ -81,7 +74,15 @@ You can add a _config.json file to the scenario directory of the following forma
 ```
 This allows you to set the gossip interval for your test, as well as a minimum duration that all the nodes should be kept running for the test to succeed, i.e. so other nodes that still have test pending can gossip with them.
 
-In the chat application in the `examples` directory and you will find a [backnforth](https://github.com/metacurrency/holochain/tree/master/examples/chat/test/backnforth) scenario with two roles defined: person1 & person2.  Check out these examples to see how things work.
+In the chat sample application you will find a [backnforth](https://github.com/holochain/holochat/tree/master/test/backnforth) scenario with two roles defined: person1 & person2.  Check out these examples to see how things work.
+
+#### Notes on the `Time` parameter:
+- if `Time` is null or 0, tests are executed in the order discovered in the test file
+- all other values of the `Time` parameter are used in multi-node testing to allow sufficient space for gossip operations between nodes on the DHT.
+- to test a sequence of messages sent and received between holochain nodes, between 50 to 200 millis is required for message arrival.
+  - role1.json >> "send message, Time = 0"
+  - role2.json >> "check for message, Time = 100"
+- the 50 to 200 millis number works well within the test harness network. Tests crossing external networks may require much more time for messages to be delivered.
 
 > TODO
 > Note, it might make sense to implement both an automatic backnforth test generator, and also an asynchronous method of testing for the test message arrival (e.g. a message id)
