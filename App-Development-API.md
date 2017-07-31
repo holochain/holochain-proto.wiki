@@ -20,7 +20,8 @@ There are two kinds of values that are available to your application, system glo
  - **`App.DNA.Hash`** holds the unique identifier of this Holochain's DNA. Nodes must run the same DNA to be on the same holochain.
  - **`App.Key.Hash`** holds the hash of your public key. This is your self-validating address on the DHT which functions as a kind of alias pointing to your permanent key above.
  - **`App.Agent.Hash`** holds your peer's permanent node address on the DHT. This is the hash of the second entry (identity info) on your chain.
- - **`App.Agent.String`** holds the identity string used to initialize the holochain software with `hc init` If you  used JSON to embed multiple properties (such as FirstName, LastName, Email, etc), they can be retrieved here as App.Agent.FirstName, etc.
+ - **`App.Agent.TopHash`** holds the most recent agent indentity entry that has been committed to the chain.  To start with its value is equivalent to `App.Agent.Hash` after a call to `updateAgent` it will have the value of the newly committed agent entry.
+ - **`App.Agent.String`** holds the identity string used to initialize the holochain software with `hcadmin init` If you  used JSON to embed multiple properties (such as FirstName, LastName, Email, etc), they can be retrieved here as App.Agent.FirstName, etc.
 
 ## System Functions
 
@@ -47,6 +48,9 @@ TODO: document committing links.
 ### `update <entry-type> <entry-data> <replaces>`
 
 Attempts to commit an entry to your local, source chain that "replaces" a previous entry.  If `<entry-type>` is not private, `update` will mark `<replaces>` as Modified on the DHT.  Additionally the modification action will be recorded in the entries' header in the local chain, which will be used by validation routes. Returns either an error or the hash of the committed entry upon success.
+
+### `updateAgent {Revocation:<revocation-data>, Identity:<identity-info>}`
+Commits a new agent entry to the chain, with either or both new identity information or a new public key, while revoking the old key.  If revoking a key, also adds that key to the node blockedlist (which is also gossiped), as it's no longer a valid peer address.
 
 ### `query` (still being implemented for direct query your local chain)
 
