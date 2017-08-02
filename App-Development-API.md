@@ -7,7 +7,9 @@ There are two kinds of values that are available to your application, system glo
 
 ### System Globals and Constants
  - **`HC.Version`** Returns the version of the Holochain software
- - **`HC.Status`** Object with status value constants: `Live`,`Deleted`,`Modified`,`Rejected`,`Any` for use with `StatusMask` when getting entries or links.
+ - **`HC.Status`** Object with status value constants: 
+     * `Live`
+     * `Deleted`,`Modified`,`Rejected`,`Any` for use with `StatusMask` when getting entries or links.
  - **`HC.GetMask`** Object with get option value constants: `Default`,`Entry`,`EntryType`,`Sources`,`All`
  - **`HC.LinkAction`** Object with link action value constants: `Add`,`Del` for use when committing Links entries.
  - **`HC.PkgReq`** Object with package request constants: `Chain`, `ChainOpt`, `EntryTypes`
