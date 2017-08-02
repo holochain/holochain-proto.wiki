@@ -9,11 +9,28 @@ There are two kinds of values that are available to your application, system glo
  - **`HC.Version`** Returns the version of the Holochain software
  - **`HC.Status`** Object with status value constants: 
      * `Live`
-     * `Deleted`,`Modified`,`Rejected`,`Any` for use with `StatusMask` when getting entries or links.
- - **`HC.GetMask`** Object with get option value constants: `Default`,`Entry`,`EntryType`,`Sources`,`All`
- - **`HC.LinkAction`** Object with link action value constants: `Add`,`Del` for use when committing Links entries.
- - **`HC.PkgReq`** Object with package request constants: `Chain`, `ChainOpt`, `EntryTypes`
- - **`HC.PkgReq.ChainOpt`** Object with package request `Chain` request constants: `None`, `Headers`, `Entries`, `Full` (see validation for example uses of these package request constants)
+     * `Deleted`
+     * `Modified`
+     * `Rejected`
+     * `Any` for use with `StatusMask` when getting entries or links.
+ - **`HC.GetMask`** Object with get option value constants:
+     * `Default`
+     * `Entry`
+     * `EntryType`
+     * `Sources`
+     * `All`
+ - **`HC.LinkAction`** Object with link action value constants:
+     * `Add`
+     * `Del` for use when committing Links entries.
+ - **`HC.PkgReq`** Object with package request constants:
+     * `Chain`
+     * `ChainOpt`
+     * `EntryTypes`
+ - **`HC.PkgReq.ChainOpt`** Object with package request `Chain` request constants:
+     * `None`
+     * `Headers`
+     * `Entries`
+     * `Full` (see validation for example uses of these package request constants)
  - **`HC.Merkle`** (to be implemented in Security Pass Milestone)
 
 
