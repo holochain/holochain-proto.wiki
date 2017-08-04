@@ -70,7 +70,10 @@ This function will get called by the system when a message is received by a node
 
 ## Functions for DHT query
 
-### `get <hash> [OPTIONAL_PARAMETERS]`
+### `get <hash> [OPTIONAL_PARAMETERS]...`
+
+#### Parameters
+
 [(optional parameters)](Optional_Parameters)
 
 Retrieves `<hash>` from the DHT.  Options is a hash map of modifiers about how/what to retrieve. Currently the options are:
