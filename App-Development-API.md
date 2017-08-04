@@ -70,16 +70,16 @@ This function will get called by the system when a message is received by a node
 
 ## Functions for DHT query
 
-### `get <hash> [optional parameters]...`
+### `get <hash> [optional parameters]`
 
 #### Parameters
 
-    __hash__
-    <string> The hash of the entry to get.
+  __hash:__ \<string\> The hash of the entry to get.
 
 #### Optional Parameters <small>[(*)](Optional_Parameters)</small>
-    ##### StatusMask
-    <int> determines which status entries to return.  You can use defined constants `HC.Status.Default/Live/Deleted/Modified/Rejected` as the `<int>` value.  If unspecified `<StatusMask>` will be assumed to be `Default` which is returns only live values entries resolving any modified entries.
+  
+  __StatusMask:__
+  \<int\> determines which status entries to return.  You can use defined constants `HC.Status.Default/Live/Deleted/Modified/Rejected` as the `<int>` value.  If unspecified `<StatusMask>` will be assumed to be `Default` which is returns only live values entries resolving any modified entries.
 
 
 #### Returns
