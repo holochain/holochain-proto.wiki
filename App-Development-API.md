@@ -74,11 +74,11 @@ This function will get called by the system when a message is received by a node
 
 #### Parameters
 
-  ##### hash
+    __hash__
     <string> The hash of the entry to get.
 
-#### Optional Parameters [(optional parameters)](Optional_Parameters)
-  ##### StatusMask
+#### Optional Parameters <small>[(*)](Optional_Parameters)</small>
+    ##### StatusMask
     <int> determines which status entries to return.  You can use defined constants `HC.Status.Default/Live/Deleted/Modified/Rejected` as the `<int>` value.  If unspecified `<StatusMask>` will be assumed to be `Default` which is returns only live values entries resolving any modified entries.
 
 
