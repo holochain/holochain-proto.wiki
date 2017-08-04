@@ -70,9 +70,14 @@ This function will get called by the system when a message is received by a node
 
 ## Functions for DHT query
 
-### `get <hash> [OPTIONAL_PARAMETERS]...`
+### `get <hash> [optional parameters]...`
 
 #### Parameters
+
+##### hash
+###### *type:* string
+###### The hash of the entry to get.
+
 
 [(optional parameters)](Optional_Parameters)
 
