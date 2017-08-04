@@ -74,12 +74,15 @@ This function will get called by the system when a message is received by a node
 
 #### Parameters
 
-##### hash
-###### *type:* string
-###### The hash of the entry to get.
+  ##### hash
+    <string> The hash of the entry to get.
+
+#### Optional Parameters [(optional parameters)](Optional_Parameters)
+  ##### StatusMask
+    <int> determines which status entries to return.  You can use defined constants `HC.Status.Default/Live/Deleted/Modified/Rejected` as the `<int>` value.  If unspecified `<StatusMask>` will be assumed to be `Default` which is returns only live values entries resolving any modified entries.
 
 
-[(optional parameters)](Optional_Parameters)
+#### Returns
 
 Retrieves `<hash>` from the DHT.  Options is a hash map of modifiers about how/what to retrieve. Currently the options are:
 
