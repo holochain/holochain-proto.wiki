@@ -34,6 +34,9 @@ Returns the hash of the given entry data.
 ### `call <zome-name> <function-name> <arguments>`
 Calls an exposed function from another zome. `<arguments>` is a string or an object/hash depending on the CallingType that was specified in the function's definition.
 
+### `bridge <app-dna-hash> <zome-name> <function-name> <arguments>`
+Calls an bridged function from another app. `<app-dna-hash>` is the application being called. Note that the application must have explicitly been bridged.  In development use `hcdev`'s `-bridgeTo` and `-bridgeFrom` options to setup bridging.  Just like in `send` , the `<arguments>` parameter is a string or an object/hash depending on the CallingType that was specified in the function's definition.
+
 ### `debug <value>`
 Outputs `<value>` to the debug log.  `<value>` can be any type, and will get converted to a string.
 
@@ -79,7 +82,7 @@ This function retrieves an entry from the local chain or the DHT.
   `<string>` The hash of the entry to get.
 
 #### Optional Parameters <small>[(*)](Optional_Parameters)</small>
-  
+
 __StatusMask:__ `<int>` determines which status entries to return.  One or more of the HC.Status modifiers (added or OR'ed):
 
   - `HC.Status.Default`
