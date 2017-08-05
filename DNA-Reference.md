@@ -36,6 +36,8 @@ Each Zomes section contains some basic info about the Zome (Name, Description, R
 **CodeFile**
  : (string) File name to find the code for this Zome. By convention, please use `<ZomeName>.<LanguageExtension>`, like `chat.js`, `sort.zy` (for zygomys Lisp).
 
+**BridgeFuncs**
+ : (array of strings) A list of functions that are available for bridging apps to call.
 
 ### Zomes.Functions   [ ]FunctionDef
 The functions that are used inside this Zome that you want to expose to be callable by some other part of the holochain system (such as a web UI, or accessible to another Zome)

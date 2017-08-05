@@ -111,7 +111,10 @@ Retrieves a list of links tagged as `<tag>` on `<base>` from the DHT.  Options i
 There are a few functions that you **must implement** in your app as the Ribosome will call them as a result of other operations.
 
 ### `genesis`
-This function is called during system genesis (from ```hc gen chain``` for example). It executes just after the initial genesis entries are committed to your chain (1st - DNA entry, 2nd Identity entry).  It enables you specify any additional operations you want performed when a person joins your holochain, for example, you may want to add some user/address/key information to the DHT to announce the presence of this new node.
+Each zome must include this function, which is called during system genesis. It executes just after the initial genesis entries are committed to your chain (1st - DNA entry, 2nd Identity entry).  It enables you specify any additional operations you want performed when a node joins your holochain, for example, you may want to add some user/address/key information to the DHT to announce the presence of this new node.
+
+### `bridgeGenesis`
+All zomes which expose functions for bridging from other application must also define a bridgeGenesis function.  This function will be called just once with bridging is established.  This allows you to do do any initialization which might be required for the bridging to operation.  For example the holodex indexing mixin zome registers the node as an indexing node in the bridgeGenesis function.
 
 ### Validation functions:
 
