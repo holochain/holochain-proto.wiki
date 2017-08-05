@@ -71,22 +71,29 @@ This function will get called by the system when a message is received by a node
 ## Functions for DHT query
 
 ### `get <hash> [optional parameters]`
+This function retrieves an entry from the local chain or the DHT.
 
 #### Parameters
 
-  __hash:__ \<string\> The hash of the entry to get.
+   __hash:__
+  `<string>` The hash of the entry to get.
 
 #### Optional Parameters <small>[(*)](Optional_Parameters)</small>
   
-  __StatusMask:__
-  \<int\> determines which status entries to return.  You can use defined constants `HC.Status.Default/Live/Deleted/Modified/Rejected` as the `<int>` value.  If unspecified `<StatusMask>` will be assumed to be `Default` which is returns only live values entries resolving any modified entries.
+__StatusMask:__ `<int>` determines which status entries to return.  One or more of the HC.Status modifiers (added or OR'ed):
 
+  - `HC.Status.Default`
+  - `HC.Status.Live`
+  - `HC.Status.Deleted`
+  - `HC.Status.Modified`
+  - `HC.Status.Rejected`
+
+  If unspecified, StatusMask will be assumed to be `HC.Status.Default` which is returns only live values entries resolving any modified entries.
 
 #### Returns
 
-Retrieves `<hash>` from the DHT.  Options is a hash map of modifiers about how/what to retrieve. Currently the options are:
+#### Examples
 
-- `StatusMask: <int>` determines which status entries to return.  You can use defined constants `HC.Status.Default/Live/Deleted/Modified/Rejected` as the `<int>` value.  If unspecified `<StatusMask>` will be assumed to be `Default` which is returns only live values entries resolving any modified entries.
 - `GetMask: <int>` determines what to return.  You can use defined constants `HC.GetMask.Default/Entry/EntryType/Sources/All`. If unspecified `<GetMaks>` will be assumed to be `Default` which is returns just the entry type.  If more than one element in the mask is chosen the result will be an object using the mask value as the key of all the chosen return types.
 - `Local: <boolean>` if true indicates that the get should return data only from the local chain, *NOT* from the DHT.
 
