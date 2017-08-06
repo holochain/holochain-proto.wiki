@@ -131,7 +131,7 @@ TODO: document committing links.
 #### Examples
 
 
-Attempts to commit an entry to your local, source chain that "replaces" a previous entry.  If `<entryType>` is not private, `update` will mark `<replaces>` as Modified on the DHT.  Additionally the modification action will be recorded in the entries' header in the local chain, which will be used by validation routes. Returns either an error or the hash of the committed entry upon success.
+Attempts to commit an entry to your local, source chain that "replaces" a previous entry.  If `entryType` is not private, `update` will mark `replaces` as Modified on the DHT.  Additionally the modification action will be recorded in the entries' header in the local chain, which will be used by validation routes. Returns either an error or the hash of the committed entry upon success.
 
 ### `updateAgent(updateOptions)
 Commits a new agent entry to the chain, with either or both new identity information or a new public key, while revoking the old key.  If revoking a key, also adds that key to the node blockedlist (which is also gossiped), as it's no longer a valid peer address.
@@ -139,8 +139,8 @@ Commits a new agent entry to the chain, with either or both new identity informa
 #### __updateOptions:__ *object*
 The update options is an object that must have at least one (but can have both) of these two properties:
 
-- `Revocation`:<revocation-data-string>
-- `Identity`: <indentity-info-string>
+- `Revocation`: *revocation-data-string*
+- `Identity`: *indentity-info-string*
 
 #### Returns
 
@@ -152,7 +152,7 @@ Keep in mind that you will want to retrieve most data from the DHT (shared data 
 
 ### `remove(entry, message)`
 
-Commits a DelEntry to the local chain with given delete message, and, if the entry type of `<hash>` is not private, moves the entry to the `Deleted` status on the DHT.
+Commits a DelEntry to the local chain with given delete message, and, if the entry type of `entry` is not private, moves the entry to the `Deleted` status on the DHT.
 
 ####  __entry:__ *hash-string*
 
@@ -260,8 +260,8 @@ returns: `{"Entry":"I can haz cheezburger?","EntryType":"meow","Sources":["QmYNd
 
 ### `getLink(base, tag [, options])`
 
-Retrieves a list of links tagged as `<tag>` on `<base>` from the DHT.  Options is hash map of values.  Currently the options are:
-- `Load: <bool>` which if set to true tells the library to resolve get the entry values of the links.  With options as `{Load: false}` returns a list of the form `{Links: [{H:"QmY..."},..]}`  With options as `{Load: true }` returns a list of the form `{Links: [{H:"QmY...",E:"<entry value here>"},..]}`
+Retrieves a list of links tagged as `tag` on `base` from the DHT.  Options is hash map of values.  Currently the options are:
+- `Load: *boolean*` which if set to true tells the library to resolve get the entry values of the links.  With options as `{Load: false}` returns a list of the form `{Links: [{H:"QmY..."},..]}`  With options as `{Load: true }` returns a list of the form `{Links: [{H:"QmY...",E:"<entry value here>"},..]}`
 - `StatusMask: *int*` which determine which status links to return.  Default is to return only Live links.  You can use defined constants `HC.Status.Live/Deleted/Rejected` as the *int* value.
 
 ####  __base:__ *hash-string*
@@ -293,7 +293,7 @@ This function gets called when an entry is about to be committed to a source cha
 This function gets called when and entry is about to be committed to the DHT on any node.  It is very likely that this validation routine should check the same data integrity as validateCommit, but, as it happens during a different part of the data life-cycle, it may require additional validation steps.  [add example here]  This function will only get called on entry types with "public" sharing, as they are the only types that get put to the DHT by the system.
 
 ### `validateMod(entryType, entry, header, replaces, package, sources)`
-This function gets called as a consequence of a `mod` command being issued. `<replaces>` is the hash of the entry being replaced. Often you may be validating that only agent who committed the entry can modify it.  Such a validation routine might look like this:
+This function gets called as a consequence of a `mod` command being issued. `replaces` is the hash of the entry being replaced. Often you may be validating that only agent who committed the entry can modify it.  Such a validation routine might look like this:
 
 ``` javascript
 function validateMod(entry_type,entry,header,replaces,pkg,sources) {
