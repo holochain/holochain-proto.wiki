@@ -28,7 +28,7 @@ There are two kinds of values that are available to your application, system glo
 ### `property(name)`
 Returns the an application property.  These properties are defined by the app developer. It returns values from the DNA file that you set as properties of your application (e.g. Name, Language, Description, Author, etc.).
 
-#### __name:__ <string>
+#### __name:__ *string*
 The name of the property to return.
 
 #### Returns
@@ -44,11 +44,11 @@ var language=property("language")
 ### `makeHash(entryData)`
 Returns the hash of the given entry data.  This is the same value that would be return if `entryData` were passed to `commit`
 
-#### __entryData:__ <string> or <object>
+#### __entryData:__ *string* or *object*
 
 #### Returns
 
-a `<hash-string>`
+a *hash-string*
 
 #### Examples
 
@@ -58,25 +58,11 @@ debug(makeHash({"firstName":"Zippy","lastName":"Pinhead"}))
 QmYeinX5vhuA91D3v24YbgyLofw9QAxY6PoATrBHnRwbtt
 ```
 
-### `call(zomeName, functionName, arguments)`
-Calls an exposed function from another zome. `<arguments>` is a string or an object/hash depending on the CallingType that was specified in the function's definition.
-
-#### Returns
-
-#### Examples
-
-### `bridge(appDNAHash, zomeName,functionName,arguments)`
-Calls an bridged function from another app. `<app-dna-hash>` is the application being called. Note that the application must have explicitly been bridged.  In development use `hcdev`'s `-bridgeTo` and `-bridgeFrom` options to setup bridging.  Just like in `send` , the `<arguments>` parameter is a string or an object/hash depending on the CallingType that was specified in the function's definition.
-
-#### Returns
-
-#### Examples
-
 ### `debug(value)`
 Sends output to the debugging long.
 
-#### __value:__ <value>
-`<value>` can be any type, and will get converted to a string.
+#### __value:__ *any-type*
+the type of value is arbitrary and will get converted to a string according to the language conversion limitations.
 
 #### Returns
 
@@ -89,6 +75,29 @@ debug(makeHash({"firstName":"Zippy","lastName":"Pinhead"}))
 
 QmYeinX5vhuA91D3v24YbgyLofw9QAxY6PoATrBHnRwbtt
 ```
+### `call(zomeName, functionName, arguments)`
+Calls an exposed function from another zome.
+
+#### __zomeName:__ *string*
+#### __functionName:__ *string*
+#### __arguments:__ *string* or *object*
+`arguments` is a *string* or an *object* depending on the `CallingType` that was specified in the function's definition in the DNA.
+
+#### Returns
+
+#### Examples
+
+### `bridge(appDNAHash, zomeName, functionName, arguments)`
+Calls an bridged function from another app. `appDNAHash` is the application being called. Note that the application must have explicitly been bridged.  In development use `hcdev`'s `-bridgeTo` and `-bridgeFrom` options to setup bridging.  Just like in `send` , the `arguments` parameter is a string or an object/hash depending on the CallingType that was specified in the function's definition.
+
+#### __appDNAHash:__ *hash-string*
+#### __zomeName:__ *string*
+#### __functionName:__ *string*
+#### __arguments:__ *string* or *object*
+
+#### Returns
+
+#### Examples
 
 ## Functions for Chain Actions (may have DHT side-effects)
 
@@ -97,9 +106,9 @@ QmYeinX5vhuA91D3v24YbgyLofw9QAxY6PoATrBHnRwbtt
 Attempts to commit an entry to your local, source chain. It will cause callback to your `validate` function.  Returns either an error or the hash of the committed entry upon success.
 
 
-#### __entryType:__ <string>
+#### __entryType:__ *string*
 
-#### __entryData:__ <string> or <object>
+#### __entryData:__ *string* or *object*
 
 
 TODO: document committing links.
@@ -111,11 +120,11 @@ TODO: document committing links.
 
 ### `update(entryType,entryData,replaces)`
 
-#### __entryType:__ <string>
+#### __entryType:__ *string*
 
-#### __entryData:__ <string> or <object>
+#### __entryData:__ *string* or *object*
 
-#### __replaces:__ <hash-string>
+#### __replaces:__ *hash-string*
 
 #### Returns
 
@@ -127,7 +136,7 @@ Attempts to commit an entry to your local, source chain that "replaces" a previo
 ### `updateAgent(updateOptions)
 Commits a new agent entry to the chain, with either or both new identity information or a new public key, while revoking the old key.  If revoking a key, also adds that key to the node blockedlist (which is also gossiped), as it's no longer a valid peer address.
 
-#### __updateOptions:__ <object>
+#### __updateOptions:__ *object*
 The update options is an object that must have at least one (but can have both) of these two properties:
 
 - `Revocation`:<revocation-data-string>
@@ -145,9 +154,9 @@ Keep in mind that you will want to retrieve most data from the DHT (shared data 
 
 Commits a DelEntry to the local chain with given delete message, and, if the entry type of `<hash>` is not private, moves the entry to the `Deleted` status on the DHT.
 
-####  __entry:__ <hash-string>
+####  __entry:__ *hash-string*
 
-####  __message:__ <string>
+####  __message:__ *string*
 
 #### Returns
 
@@ -158,8 +167,8 @@ Commits a DelEntry to the local chain with given delete message, and, if the ent
 ### `send(to, message)`
 Sends a message to a node.
 
-####  __to:__ <hash-string>
-####  __message:__ <string>
+####  __to:__ *hash-string*
+####  __message:__ *string*
 
 #### Returns
 
@@ -183,8 +192,8 @@ function receive(from,msg) {
 ### `receive(from, message)`
 This function will get called by the system when a message is received by a node.  The return value of the function will be sent back to the sender and will be the result of the `send` function that sent the message.
 
-####  __from:__ <hash-string>
-####  __message:__ <string>
+####  __from:__ *hash-string*
+####  __message:__ *string*
 
 #### Returns
 
@@ -199,13 +208,13 @@ See `send` command above for example.
 ### `get(hash,[options])`
 `get` retrieves an entry from the local chain or the DHT.  You can provide a number of options to specify exactly what aspects of the entry you want to retrieve.
 
-####  __hash:__ <hash-string>
+####  __hash:__ *hash-string*
 
 The hash of the entry to get.
 
 #### Optional Parameters <small>[(*)](Optional_Parameters)</small>
 
-__GetMask:__ `<int>`
+__GetMask:__ `*int*`
 If present, this option allows you to specify what information about the entry want. Use the defined constants (added together to build the mask):
 
 - `HC.GetMask.Default`
@@ -216,7 +225,7 @@ If present, this option allows you to specify what information about the entry w
 
 If unspecified `GetMask` will be assumed to be `Default` which is returns just the entry value.  If more than one element in the mask is chosen the result will be an object using the mask value as the key of all the chosen return types.
 
-__StatusMask:__ `<int>`
+__StatusMask:__ `*int*`
 If present, this option allows you to specify which status entries to return.  Use the defined `HC.Status` constances (added together to build the mask):
 
   - `HC.Status.Default`
@@ -227,7 +236,7 @@ If present, this option allows you to specify which status entries to return.  U
 
 If unspecified, StatusMask will be assumed to be `HC.Status.Default` which is returns only live values entries resolving any modified entries.
 
-__Local:__ `<boolean>`
+__Local:__ `*boolean*`
 if true indicates that the get should return data only from the local chain, *NOT* from the DHT.
 
 #### Returns
@@ -253,10 +262,10 @@ returns: `{"Entry":"I can haz cheezburger?","EntryType":"meow","Sources":["QmYNd
 
 Retrieves a list of links tagged as `<tag>` on `<base>` from the DHT.  Options is hash map of values.  Currently the options are:
 - `Load: <bool>` which if set to true tells the library to resolve get the entry values of the links.  With options as `{Load: false}` returns a list of the form `{Links: [{H:"QmY..."},..]}`  With options as `{Load: true }` returns a list of the form `{Links: [{H:"QmY...",E:"<entry value here>"},..]}`
-- `StatusMask: <int>` which determine which status links to return.  Default is to return only Live links.  You can use defined constants `HC.Status.Live/Deleted/Rejected` as the <int> value.
+- `StatusMask: *int*` which determine which status links to return.  Default is to return only Live links.  You can use defined constants `HC.Status.Live/Deleted/Rejected` as the *int* value.
 
-####  __base:__ <hash-string>
-####  __tag:__ <string>
+####  __base:__ *hash-string*
+####  __tag:__ *string*
 
 
 #### Returns
