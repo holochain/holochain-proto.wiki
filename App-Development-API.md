@@ -1,6 +1,6 @@
 All Ribosome types provide access to the same Holochain API, which consists in a set of functions that allow you as a Holochain app developer to commit entries to your chain, put or get data from the DHT, and expose calls to a UI.
 
-## Pre-Registered Values
+## Pre-Defined Constants
 
 There are two kinds of values that are available to your application, system globals and app specific values.
   They are displayed below using the dot notation used in JavaScript.  **To access these values in the Lisp ribosome** replace the dots with underscores (so `App.DNA.Hash` becomes `App_DNA_Hash`).
@@ -25,65 +25,199 @@ There are two kinds of values that are available to your application, system glo
 
 ## System Functions
 
-### `property <name>`
-Returns the named property.  These properties are defined by the app developer. It returns values from the DNA file that you set as properties of your application (e.g. Name, Language, Description, Author, etc.).
+### `property(name)`
+Returns the an application property.  These properties are defined by the app developer. It returns values from the DNA file that you set as properties of your application (e.g. Name, Language, Description, Author, etc.).
 
-### `makeHash <entry-data>`
-Returns the hash of the given entry data.
+#### __name:__ <string>
+The name of the property to return.
 
-### `call <zome-name> <function-name> <arguments>`
+#### Returns
+
+The value of the property.
+
+#### Examples
+
+``` javascript
+var language=property("language")
+```
+
+### `makeHash(entryData)`
+Returns the hash of the given entry data.  This is the same value that would be return if `entryData` were passed to `commit`
+
+#### __entryData:__ <string> or <object>
+
+#### Returns
+
+a `<hash-string>`
+
+#### Examples
+
+``` javascript
+debug(makeHash({"firstName":"Zippy","lastName":"Pinhead"}))
+
+QmYeinX5vhuA91D3v24YbgyLofw9QAxY6PoATrBHnRwbtt
+```
+
+### `call(zomeName, functionName, arguments)`
 Calls an exposed function from another zome. `<arguments>` is a string or an object/hash depending on the CallingType that was specified in the function's definition.
 
-### `bridge <app-dna-hash> <zome-name> <function-name> <arguments>`
+#### Returns
+
+#### Examples
+
+### `bridge(appDNAHash, zomeName,functionName,arguments)`
 Calls an bridged function from another app. `<app-dna-hash>` is the application being called. Note that the application must have explicitly been bridged.  In development use `hcdev`'s `-bridgeTo` and `-bridgeFrom` options to setup bridging.  Just like in `send` , the `<arguments>` parameter is a string or an object/hash depending on the CallingType that was specified in the function's definition.
 
-### `debug <value>`
-Outputs `<value>` to the debug log.  `<value>` can be any type, and will get converted to a string.
+#### Returns
+
+#### Examples
+
+### `debug(value)`
+Sends output to the debugging long.
+
+#### __value:__ <value>
+`<value>` can be any type, and will get converted to a string.
+
+#### Returns
+
+N.A.
+
+#### Examples
+
+``` javascript
+debug(makeHash({"firstName":"Zippy","lastName":"Pinhead"}))
+
+QmYeinX5vhuA91D3v24YbgyLofw9QAxY6PoATrBHnRwbtt
+```
 
 ## Functions for Chain Actions (may have DHT side-effects)
 
-### `commit <entry-type> <entry-data>`
+### `commit(entryType,entryData)`
 
 Attempts to commit an entry to your local, source chain. It will cause callback to your `validate` function.  Returns either an error or the hash of the committed entry upon success.
 
+
+#### __entryType:__ <string>
+
+#### __entryData:__ <string> or <object>
+
+
 TODO: document committing links.
 
-### `update <entry-type> <entry-data> <replaces>`
+#### Returns
 
-Attempts to commit an entry to your local, source chain that "replaces" a previous entry.  If `<entry-type>` is not private, `update` will mark `<replaces>` as Modified on the DHT.  Additionally the modification action will be recorded in the entries' header in the local chain, which will be used by validation routes. Returns either an error or the hash of the committed entry upon success.
+#### Examples
 
-### `updateAgent {Revocation:<revocation-data>, Identity:<identity-info>}`
+
+### `update(entryType,entryData,replaces)`
+
+#### __entryType:__ <string>
+
+#### __entryData:__ <string> or <object>
+
+#### __replaces:__ <hash-string>
+
+#### Returns
+
+#### Examples
+
+
+Attempts to commit an entry to your local, source chain that "replaces" a previous entry.  If `<entryType>` is not private, `update` will mark `<replaces>` as Modified on the DHT.  Additionally the modification action will be recorded in the entries' header in the local chain, which will be used by validation routes. Returns either an error or the hash of the committed entry upon success.
+
+### `updateAgent(updateOptions)
 Commits a new agent entry to the chain, with either or both new identity information or a new public key, while revoking the old key.  If revoking a key, also adds that key to the node blockedlist (which is also gossiped), as it's no longer a valid peer address.
+
+#### __updateOptions:__ <object>
+The update options is an object that must have at least one (but can have both) of these two properties:
+
+- `Revocation`:<revocation-data-string>
+- `Identity`: <indentity-info-string>
+
+#### Returns
+
+#### Examples
 
 ### `query` (still being implemented for direct query your local chain)
 
 Keep in mind that you will want to retrieve most data from the DHT (shared data space), so that you are seeing what the rest of the nodes on your holochain are seeing. However, there are times you will want to query private data fields, or package up up data from your source chain for sending. Use this function.
 
-### `remove <hash> <message>`
+### `remove(entry, message)`
 
 Commits a DelEntry to the local chain with given delete message, and, if the entry type of `<hash>` is not private, moves the entry to the `Deleted` status on the DHT.
 
+####  __entry:__ <hash-string>
+
+####  __message:__ <string>
+
+#### Returns
+
+#### Examples
+
 ## Node-to-Node communication Functions
 
-### `send <to> <message>`
-Sends a message to a node.  The return value of this function will be what ever is returned by the `receive` function on the receiving node, see below.
+### `send(to, message)`
+Sends a message to a node.
 
-### `receive <from> <message>`
+####  __to:__ <hash-string>
+####  __message:__ <string>
+
+#### Returns
+
+The return value of this function will be what ever is returned by the `receive` function on the receiving node, see below.
+
+#### Examples
+
+``` javascript
+var agentHash = send(toHash,{type:"ping"});
+
+function receive(from,msg) {
+    var type = msg.type;
+    if (type=="ping") {
+        return App.Agent.Hash
+    }
+    return "unknown type"
+}
+```
+
+
+### `receive(from, message)`
 This function will get called by the system when a message is received by a node.  The return value of the function will be sent back to the sender and will be the result of the `send` function that sent the message.
+
+####  __from:__ <hash-string>
+####  __message:__ <string>
+
+#### Returns
+
+The value you return from this function will be sent back to the node that sent you the message.
+
+#### Examples
+
+See `send` command above for example.
 
 ## Functions for DHT query
 
-### `get <hash> [optional parameters]`
-This function retrieves an entry from the local chain or the DHT.
+### `get(hash,[options])`
+`get` retrieves an entry from the local chain or the DHT.  You can provide a number of options to specify exactly what aspects of the entry you want to retrieve.
 
-#### Parameters
+####  __hash:__ <hash-string>
 
-   __hash:__
-  `<string>` The hash of the entry to get.
+The hash of the entry to get.
 
 #### Optional Parameters <small>[(*)](Optional_Parameters)</small>
 
-__StatusMask:__ `<int>` determines which status entries to return.  One or more of the HC.Status modifiers (added or OR'ed):
+__GetMask:__ `<int>`
+If present, this option allows you to specify what information about the entry want. Use the defined constants (added together to build the mask):
+
+- `HC.GetMask.Default`
+- `HC.GetMask.Entry`
+- `HC.GetMask.EntryType`
+- `HC.GetMask.Sources`
+- `HC.GetMask.All`
+
+If unspecified `GetMask` will be assumed to be `Default` which is returns just the entry value.  If more than one element in the mask is chosen the result will be an object using the mask value as the key of all the chosen return types.
+
+__StatusMask:__ `<int>`
+If present, this option allows you to specify which status entries to return.  Use the defined `HC.Status` constances (added together to build the mask):
 
   - `HC.Status.Default`
   - `HC.Status.Live`
@@ -91,20 +225,43 @@ __StatusMask:__ `<int>` determines which status entries to return.  One or more 
   - `HC.Status.Modified`
   - `HC.Status.Rejected`
 
-  If unspecified, StatusMask will be assumed to be `HC.Status.Default` which is returns only live values entries resolving any modified entries.
+If unspecified, StatusMask will be assumed to be `HC.Status.Default` which is returns only live values entries resolving any modified entries.
+
+__Local:__ `<boolean>`
+if true indicates that the get should return data only from the local chain, *NOT* from the DHT.
 
 #### Returns
+If only `GetMask` value specified or only `Entry` is specified the the return value will be the actual entry value.  Otherwise the return value will be an object with properties of the same name as the mask.
 
 #### Examples
 
-- `GetMask: <int>` determines what to return.  You can use defined constants `HC.GetMask.Default/Entry/EntryType/Sources/All`. If unspecified `<GetMaks>` will be assumed to be `Default` which is returns just the entry type.  If more than one element in the mask is chosen the result will be an object using the mask value as the key of all the chosen return types.
-- `Local: <boolean>` if true indicates that the get should return data only from the local chain, *NOT* from the DHT.
+``` javascript
+var r = get(postHash)
+debug(r)
+```
 
-### `getLink <base> <tag> [<options>]`
+returns: `"I can haz cheezburger?"`
+
+
+``` javascript
+get(postHash,{GetMask:HC.GetMask.Entry+GetMask:HC.GetMask.EntryType+HC.GetMask.Sources})
+```
+
+returns: `{"Entry":"I can haz cheezburger?","EntryType":"meow","Sources":["QmYNd9qnTaGenVF64b7bE1inFkERwzPZxDhYiDU4iM18XF"]}`
+
+### `getLink(base, tag [, options])`
 
 Retrieves a list of links tagged as `<tag>` on `<base>` from the DHT.  Options is hash map of values.  Currently the options are:
 - `Load: <bool>` which if set to true tells the library to resolve get the entry values of the links.  With options as `{Load: false}` returns a list of the form `{Links: [{H:"QmY..."},..]}`  With options as `{Load: true }` returns a list of the form `{Links: [{H:"QmY...",E:"<entry value here>"},..]}`
 - `StatusMask: <int>` which determine which status links to return.  Default is to return only Live links.  You can use defined constants `HC.Status.Live/Deleted/Rejected` as the <int> value.
+
+####  __base:__ <hash-string>
+####  __tag:__ <string>
+
+
+#### Returns
+
+#### Examples
 
 ## Required Application Functions
 
@@ -118,15 +275,15 @@ All zomes which expose functions for bridging from other application must also d
 
 ### Validation functions:
 
-### `validateCommit <entry-type> <entry> <header> <package> <sources>`
+### `validateCommit(entryType, entry, header, package, sources)`
 
 This function gets called when an entry is about to be committed to a source chain.  Use this function to describe the agreements about data as it should be added to shared holochain.  This function gets called for all entry types.
 
-### `validatePut <entry-type> <entry> <header> <package> <sources>`
+### `validatePut(entryType,entry, header, package, sources)`
 
 This function gets called when and entry is about to be committed to the DHT on any node.  It is very likely that this validation routine should check the same data integrity as validateCommit, but, as it happens during a different part of the data life-cycle, it may require additional validation steps.  [add example here]  This function will only get called on entry types with "public" sharing, as they are the only types that get put to the DHT by the system.
 
-### `validateMod <entry-type> <entry> <header> <replaces> <package> <sources>`
+### `validateMod(entryType, entry, header, replaces, package, sources)`
 This function gets called as a consequence of a `mod` command being issued. `<replaces>` is the hash of the entry being replaced. Often you may be validating that only agent who committed the entry can modify it.  Such a validation routine might look like this:
 
 ``` javascript
@@ -141,11 +298,11 @@ function validateMod(entry_type,entry,header,replaces,pkg,sources) {
 }
 ```
 
-### `validateDel <entry-type> <hash> <package> <sources>`
+### `validateDel(entryType, hash, package, sources)`
 
 This function gets called as a consequence of a `del` command being issued.
 
-### `validateLink <linkEntryType> <baseHash> <links> <pkg> <sources>`
+### `validateLink(linkEntryType, baseHash, links, pkg, sources)`
 
 This function gets called when ever a links are being to the DHT.  Links are added for every linking element in the special "links" entry type.  Note that this is a DHT level validation routine, in that it gets called when the Link message is received by a DHT node, not when the linking entry is committed.  The regular validateCommit routine gets called as usual when that linking entry is committed to the source chain.
 
@@ -153,16 +310,17 @@ This function gets called when ever a links are being to the DHT.  Links are add
 
 Each one of the validate commands has a corresponding package building command that will get called on the source node as part of the validation cycle so that the appropriate data can get sent back to the node trying to validate the action.  The functions are:
 
-### `validatePutPkg <entry-type>`
-### `validateModPkg <entry-type>`
-### `validateDelPkg <entry-type>`
-### `validateLinkPkg <entry-type>`
+### `validatePutPkg(entryType)`
+### `validateModPkg(entryType)`
+### `validateDelPkg(entryType)`
+### `validateLinkPkg(entryType)`
 
 Note that a `commit` action will trigger a call to validatePutPkg locally when committing happens as validateCommit must have the same data available to it as does validatePut.
 
 All these functions should simply return nil if the data required by their corresponding validation function is just the minimum default of the Entry and Header of the action. Otherwise these functions must return a "Package Request" object, which specifies what data to be sent to the validating node.
 
-So, for example, a JavaScript ribosome package request function that indicates that the entire chain should be sent in the validation package, would look like this:
+#### Examples
+A JavaScript ribosome package request function that indicates that the entire chain should be sent in the validation package, would look like this:
 ```JavaScript
 function validatePutPkg(entry_type) {
   var req = {};
@@ -190,5 +348,5 @@ Validation functions are called under two distinct conditions.
 
 Common parameters:
 
-- `<package>` the data package created by validateXPkg
-- `<sources>` an array of the sources that created were involved in taking the action
+- `package` the data package created by validateXPkg
+- `sources` an array of the sources that created were involved in taking the action
