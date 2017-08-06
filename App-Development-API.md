@@ -133,7 +133,7 @@ TODO: document committing links.
 
 Attempts to commit an entry to your local, source chain that "replaces" a previous entry.  If `entryType` is not private, `update` will mark `replaces` as Modified on the DHT.  Additionally the modification action will be recorded in the entries' header in the local chain, which will be used by validation routes. Returns either an error or the hash of the committed entry upon success.
 
-### `updateAgent(updateOptions)
+### `updateAgent(updateOptions)`
 Commits a new agent entry to the chain, with either or both new identity information or a new public key, while revoking the old key.  If revoking a key, also adds that key to the node blockedlist (which is also gossiped), as it's no longer a valid peer address.
 
 #### __updateOptions:__ *object*
@@ -205,7 +205,7 @@ See `send` command above for example.
 
 ## Functions for DHT query
 
-### `get(hash,[options])`
+### `get(hash [, options])`
 `get` retrieves an entry from the local chain or the DHT.  You can provide a number of options to specify exactly what aspects of the entry you want to retrieve.
 
 ####  __hash:__ *hash-string*
@@ -276,10 +276,10 @@ Retrieves a list of links tagged as `tag` on `base` from the DHT.  Options is ha
 
 There are a few functions that you **must implement** in your app as the Ribosome will call them as a result of other operations.
 
-### `genesis`
+### `genesis()`
 Each zome must include this function, which is called during system genesis. It executes just after the initial genesis entries are committed to your chain (1st - DNA entry, 2nd Identity entry).  It enables you specify any additional operations you want performed when a node joins your holochain, for example, you may want to add some user/address/key information to the DHT to announce the presence of this new node.
 
-### `bridgeGenesis`
+### `bridgeGenesis()`
 All zomes which expose functions for bridging from other application must also define a bridgeGenesis function.  This function will be called just once with bridging is established.  This allows you to do do any initialization which might be required for the bridging to operation.  For example the holodex indexing mixin zome registers the node as an indexing node in the bridgeGenesis function.
 
 ### Validation functions:
@@ -288,7 +288,7 @@ All zomes which expose functions for bridging from other application must also d
 
 This function gets called when an entry is about to be committed to a source chain.  Use this function to describe the agreements about data as it should be added to shared holochain.  This function gets called for all entry types.
 
-### `validatePut(entryType,entry, header, package, sources)`
+### `validatePut(entryType, entry, header, package, sources)`
 
 This function gets called when and entry is about to be committed to the DHT on any node.  It is very likely that this validation routine should check the same data integrity as validateCommit, but, as it happens during a different part of the data life-cycle, it may require additional validation steps.  [add example here]  This function will only get called on entry types with "public" sharing, as they are the only types that get put to the DHT by the system.
 
@@ -296,10 +296,10 @@ This function gets called when and entry is about to be committed to the DHT on 
 This function gets called as a consequence of a `mod` command being issued. `replaces` is the hash of the entry being replaced. Often you may be validating that only agent who committed the entry can modify it.  Such a validation routine might look like this:
 
 ``` javascript
-function validateMod(entry_type,entry,header,replaces,pkg,sources) {
+function validateMod(entry_type, entry, header, replaces, pkg, sources) {
     var valid = false;
     if (entry_type=="your_type") {
-        var orig_sources = get(replaces,{GetMask:HC.GetMask.Sources});
+        var orig_sources = get(replaces, {GetMask:HC.GetMask.Sources});
         //Note: error checking on this get removed for simplicity
         valid = (orig_sources.length == 1 && orig_sources[0] == sources[0]);
     }
