@@ -12,8 +12,8 @@ There are two kinds of values that are available to your application, system glo
  - **`HC.LinkAction`** Object with link action value constants: `Add`, `Del` for use when committing Links entries.
  - **`HC.PkgReq`** Object with package request constants: `Chain`, `ChainOpt`, `EntryTypes`
  - **`HC.PkgReq.ChainOpt`** Object with package request `Chain` request constants: `None`, `Headers`, `Entries`, `Full` (see validation for example uses of these package request constants)
- - **`HC.Merkle`** (to be implemented in Security Pass Milestone)
-
+ - **`HC.Bridge.From`** Constant that will passed to bridgeGenesis in the side parameter
+ - **`HC.Bridge.To`** Constant that will passed to bridgeGenesis in the side parameter
 
 ### Application Globals
  - **`App.Name`** holds the Name of this Holochain from the DNA.
@@ -279,8 +279,19 @@ There are a few functions that you **must implement** in your app as the Ribosom
 ### `genesis()`
 Each zome must include this function, which is called during system genesis. It executes just after the initial genesis entries are committed to your chain (1st - DNA entry, 2nd Identity entry).  It enables you specify any additional operations you want performed when a node joins your holochain, for example, you may want to add some user/address/key information to the DHT to announce the presence of this new node.
 
-### `bridgeGenesis()`
-All zomes which expose functions for bridging from other application must also define a bridgeGenesis function.  This function will be called just once with bridging is established.  This allows you to do do any initialization which might be required for the bridging to operation.  For example the holodex indexing mixin zome registers the node as an indexing node in the bridgeGenesis function.
+### `bridgeGenesis(side, dna, appData)`
+All zomes which expose functions for bridging from other applications *MUST* also define a bridgeGenesis function (i.e. the "Bridge-To" side).  Zomes which want to call functions in other applications *MAY* define a bridgeGenesis function and declare that they do so by setting the Zome.BridgeTo value in their DNA.
+
+This function will be called just once with bridging is established.  This allows applications to do any initialization which might be required for the bridging to operation.  For example the holodex indexing mixin zome registers the node as an indexing node in the bridgeGenesis function.
+
+#### __side:__ *int*
+`side` will be an integer indicating if this is a "from" or a "to" call.  The constants HC.Bridge.From and HC.Bridge.To are defined with the appropriate integer values.
+
+#### __dna:__ *hash-string*
+`dna` will be the hash of the dna on the other side of the bridge
+
+#### __apData:__ *string*
+`appData` will be user specified data provided at bridge time
 
 ### Validation functions:
 
