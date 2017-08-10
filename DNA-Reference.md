@@ -39,6 +39,9 @@ Each Zomes section contains some basic info about the Zome (Name, Description, R
 **BridgeFuncs**
  : (array of strings) A list of functions that are available for bridging apps to call.
 
+**BridgeTo**
+ : (hash string) The hash of an app that this zome expects to bridge to.  Also means this zome must define a bridgeGenesis() function.
+
 ### Zomes.Functions   [ ]FunctionDef
 The functions that are used inside this Zome that you want to expose to be callable by some other part of the holochain system (such as a web UI, or accessible to another Zome)
 
