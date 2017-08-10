@@ -1,4 +1,4 @@
-All Ribosome types provide access to the same Holochain API, which consists in a set of functions that allow you as a Holochain app developer to commit entries to your chain, put or get data from the DHT, and expose calls to a UI.
+All Ribosome types provide access to the same Holochain API, which consists in a set of functions that allow you as a Holochain app developer to commit entries to your chain, put or get data from the DHT, and expose functions to a UI or to other bridged holochain applications.
 
 ## Pre-Defined Constants
 
@@ -42,7 +42,7 @@ var language=property("language")
 ```
 
 ### `makeHash(entryData)`
-Returns the hash of the given entry data.  This is the same value that would be return if `entryData` were passed to `commit`
+Use this function to make a hash of the given entry data.  This is the same hash value that would be return if `entryData` were passed to `commit` and by which an entry of this type would be retrievable from the DHT using `get`.
 
 #### __entryData:__ *string* or *object*
 
@@ -85,6 +85,8 @@ Calls an exposed function from another zome.
 
 #### Returns
 
+the value that's returned by the given function
+
 #### Examples
 
 ### `bridge(appDNAHash, zomeName, functionName, arguments)`
@@ -96,6 +98,8 @@ Calls an bridged function from another app. `appDNAHash` is the application bein
 #### __arguments:__ *string* or *object*
 
 #### Returns
+
+the value that's returned by the given function.
 
 #### Examples
 
@@ -110,15 +114,26 @@ Attempts to commit an entry to your local, source chain. It will cause callback 
 
 #### __entryData:__ *string* or *object*
 
-
-TODO: document committing links.
-
 #### Returns
+
+a *hash-string* of the entryData
 
 #### Examples
 
+This is an example of a function you might have in your DNA for committing a "post" entry in a blog or social-media-sharing type of app.  It illustrates two aspects of committing data to you local chain.  The first is committing a regular "data" style entry, and the second is committing holochain's linking type entry.  When you commit a post, you would probably also want to commit links on your identity hash for people to be able to look up a list of your posts. 
+```
+function post(post) {
+    var hash = commit("post",post);         // Commits the post entry to my source chain
+    var me = App.Agent.Hash;               
+
+    // On the DHT, puts a link on my hash to the new post
+    commit("post_links",{Links:[{Base:me,Link:key,Tag:"post"}]});
+    return hash;                            // Returns the hash of the new post to the caller
+}
+```
 
 ### `update(entryType,entryData,replaces)`
+Attempts to commit an entry to your local, source chain that "replaces" a previous entry.  If `entryType` is not private, `update` will mark `replaces` as Modified on the DHT.  Additionally the modification action will be recorded in the entries' header in the local chain, which will be used by validation routes.
 
 #### __entryType:__ *string*
 
@@ -127,11 +142,9 @@ TODO: document committing links.
 #### __replaces:__ *hash-string*
 
 #### Returns
+Returns either an error or the hash of the committed entry upon success.
 
 #### Examples
-
-
-Attempts to commit an entry to your local, source chain that "replaces" a previous entry.  If `entryType` is not private, `update` will mark `replaces` as Modified on the DHT.  Additionally the modification action will be recorded in the entries' header in the local chain, which will be used by validation routes. Returns either an error or the hash of the committed entry upon success.
 
 ### `updateAgent(updateOptions)`
 Commits a new agent entry to the chain, with either or both new identity information or a new public key, while revoking the old key.  If revoking a key, also adds that key to the node blockedlist (which is also gossiped), as it's no longer a valid peer address.
@@ -188,9 +201,8 @@ function receive(from,msg) {
 }
 ```
 
-
 ### `receive(from, message)`
-This function will get called by the system when a message is received by a node.  The return value of the function will be sent back to the sender and will be the result of the `send` function that sent the message.
+This function gets called by the system when a message is received by a node.  The return value of the function will be sent back to the sender and will be the result of the `send` function that sent the message.
 
 ####  __from:__ *hash-string*
 ####  __message:__ *string*
@@ -261,14 +273,18 @@ returns: `{"Entry":"I can haz cheezburger?","EntryType":"meow","Sources":["QmYNd
 ### `getLink(base, tag [, options])`
 
 Retrieves a list of links tagged as `tag` on `base` from the DHT.  Options is hash map of values.  Currently the options are:
-- `Load: *boolean*` which if set to true tells the library to resolve get the entry values of the links.  With options as `{Load: false}` returns a list of the form `{Links: [{H:"QmY..."},..]}`  With options as `{Load: true }` returns a list of the form `{Links: [{H:"QmY...",E:"<entry value here>"},..]}`
+- `Load: *boolean*` which if set to true tells the library to resolve get the entry values of the links.  
 - `StatusMask: *int*` which determine which status links to return.  Default is to return only Live links.  You can use defined constants `HC.Status.Live/Deleted/Rejected` as the *int* value.
 
 ####  __base:__ *hash-string*
 ####  __tag:__ *string*
 
-
 #### Returns
+Returns an *object* which is has an error or a list of links.
+
+If an error, the *object* will have the form: `{name:"HolochainErr",message:<some error message>}`
+
+With options as `{Load: false}` (which is the default) returns a list of the form `{Links: [{H:"QmY..."},..]}`  With options as `{Load: true }` returns a list of the form `{Links: [{H:"QmY...",E:"<entry value here>"},..]}`
 
 #### Examples
 
