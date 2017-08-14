@@ -128,7 +128,7 @@ a *hash-string* of the entryData
 #### Examples
 
 This is an example of a function you might have in your DNA for committing a "post" entry in a blog or social-media-sharing type of app.  It illustrates two aspects of committing data to you local chain.  The first is committing a regular "data" style entry, and the second is committing holochain's linking type entry.  When you commit a post, you would probably also want to commit links on your identity hash for people to be able to look up a list of your posts. 
-```
+``` javascript
 function post(post) {
     var hash = commit("post",post);         // Commits the post entry to my source chain
     var me = App.Agent.Hash;               
@@ -381,7 +381,7 @@ All these functions should simply return nil if the data required by their corre
 
 #### Examples
 A JavaScript ribosome package request function that indicates that the entire chain should be sent in the validation package, would look like this:
-```JavaScript
+``` JavaScript
 function validatePutPkg(entry_type) {
   var req = {};
   req[HC.PkgReq.Chain]=HC.PkgReq.ChainOpt.Full;
