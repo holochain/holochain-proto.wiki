@@ -236,42 +236,35 @@ See `send` command above for example.
 
 ## Functions for DHT query
 
-### `get(hash [, options])`
-`get` retrieves an entry from the local chain or the DHT.  You can provide a number of options to specify exactly what aspects of the entry you want to retrieve.
+### `get`
+This function retrieves an entry from the local chain or the DHT.
 
-####  __hash:__ *hash-string*
+#### Required Parameters
 
-The hash of the entry to get.
+   __hash:__
+  `<string>` The hash of the entry to get.
 
-#### Optional Parameters <small>[(*)](Optional_Parameters)</small>
+#### Optional Parameters[*](Optional_Parameters)
+  
+__StatusMask:__ `int` determines which status entries to return.  One or more of the following modifiers (added or OR'ed):
 
-__GetMask:__ `*int*`
-If present, this option allows you to specify what information about the entry want. Use the defined constants (added together to build the mask):
+  - `HC.Status.Default` Default value. Equivalent to `HC.Status.Live`
+  - `HC.Status.Live` Get the entry if it has been successfully committed, and not deleted. If the `hash` specified was modified, the chain will be followed so that the current live entry will instead be returned.
+  - `HC.Status.Deleted` Get the entry only if it has been deleted. (TODO:Link)
+  - `HC.Status.Modified` Return the actual entry for this `hash`, even if it has since been modified. (TODO:Link)
+  - `HC.Status.Rejected` Return an entry only if it was rejected due to validation failure (TODO:Link)
 
-- `HC.GetMask.Default`
-- `HC.GetMask.Entry`
-- `HC.GetMask.EntryType`
-- `HC.GetMask.Sources`
-- `HC.GetMask.All`
+__GetMask:__ `int`
+If present, this option allows you to specify what information about the entry want.   One or more of the following modifiers (added or OR'ed):
 
-If unspecified `GetMask` will be assumed to be `Default` which is returns just the entry value.  If more than one element in the mask is chosen the result will be an object using the mask value as the key of all the chosen return types.
-
-__StatusMask:__ `*int*`
-If present, this option allows you to specify which status entries to return.  Use the defined `HC.Status` constances (added together to build the mask):
-
-  - `HC.Status.Default`
-  - `HC.Status.Live`
-  - `HC.Status.Deleted`
-  - `HC.Status.Modified`
-  - `HC.Status.Rejected`
-
-If unspecified, StatusMask will be assumed to be `HC.Status.Default` which is returns only live values entries resolving any modified entries.
-
-__Local:__ `*boolean*`
-if true indicates that the get should return data only from the local chain, *NOT* from the DHT.
+- `HC.GetMask.Default` Default value. Equivalent to `HC.GetMask.Entry`
+- `HC.GetMask.Entry` Include the actual entry object in the return value as the `Entry` property.
+- `HC.GetMask.EntryType` Include the entry type as a `string` in the return value as the `EntryType` property.
+- `HC.GetMask.Sources` Include, in the return value, an array of hashes of Node IDs of nodes who have committed this `hash`. Returned as property `Sources` of the return value object. 
+- `HC.GetMask.All` Equivalent to `HC.GetMask.Entry` or'ed with `HC.GetMask.EntryType` or'ed with `HC.GetMask.Sources`
 
 #### Returns
-If only `GetMask` value specified or only `Entry` is specified the the return value will be the actual entry value.  Otherwise the return value will be an object with properties of the same name as the mask.
+If only `GetMask` value specified or only `Entry` is specified the the return value will be the actual entry value.  Otherwise the return value will be an object with properties of the same name as the mask name.
 
 #### Examples
 
@@ -290,6 +283,12 @@ get(postHash,{GetMask:HC.GetMask.Entry+GetMask:HC.GetMask.EntryType+HC.GetMask.S
 ```
 
 returns: `{"Entry":"I can haz cheezburger?","EntryType":"meow","Sources":["QmYNd9qnTaGenVF64b7bE1inFkERwzPZxDhYiDU4iM18XF"]}`
+
+
+#### Related Items
+getLink
+
+TODO:links
 
 ### `getLink(base, tag [, options])`
 
