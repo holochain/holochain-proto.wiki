@@ -89,6 +89,10 @@ the value that's returned by the given function
 
 #### Examples
 
+``` javascript
+call("clutter","post",{message:"this is a message"})
+```
+
 ### `bridge(appDNAHash, zomeName, functionName, arguments)`
 Calls an bridged function from another app. `appDNAHash` is the application being called. Note that the application must have explicitly been bridged.  In development use `hcdev`'s `-bridgeTo` and `-bridgeFrom` options to setup bridging.  Just like in `send` , the `arguments` parameter is a string or an object/hash depending on the CallingType that was specified in the function's definition.
 
@@ -103,6 +107,9 @@ the value that's returned by the given function.
 
 #### Examples
 
+``` javascript
+bridge("QmY8Mzg9F69e5P9AoQPYat655HEhc1TVGs11tmfNSzkqh2","holodex","index",{message:"this is a message"})
+```
 ## Functions for Chain Actions (may have DHT side-effects)
 
 ### `commit(entryType,entryData)`
@@ -146,6 +153,10 @@ Returns either an error or the hash of the committed entry upon success.
 
 #### Examples
 
+``` javascript
+update("post",{message:"this is a message"},oldHash)
+```
+
 ### `updateAgent(updateOptions)`
 Commits a new agent entry to the chain, with either or both new identity information or a new public key, while revoking the old key.  If revoking a key, also adds that key to the node blockedlist (which is also gossiped), as it's no longer a valid peer address.
 
@@ -158,6 +169,10 @@ The update options is an object that must have at least one (but can have both) 
 #### Returns
 
 #### Examples
+
+``` javascript
+updateAgent({Identity:"newemail@example.com",Revocation:"sample revocation reason"})
+```
 
 ### `query` (still being implemented for direct query your local chain)
 
@@ -174,6 +189,10 @@ Commits a DelEntry to the local chain with given delete message, and, if the ent
 #### Returns
 
 #### Examples
+
+``` javascript
+remove(oldHash)
+```
 
 ## Node-to-Node communication Functions
 
@@ -256,6 +275,8 @@ If only `GetMask` value specified or only `Entry` is specified the the return va
 
 #### Examples
 
+assume `postHash` is the hash of a previous post.
+
 ``` javascript
 var r = get(postHash)
 debug(r)
@@ -288,6 +309,9 @@ With options as `{Load: false}` (which is the default) returns a list of the for
 
 #### Examples
 
+``` javascript
+var links = getLink(base, tag,{Load:true});
+```
 ## Required Application Functions
 
 There are a few functions that you **must implement** in your app as the Ribosome will call them as a result of other operations.
