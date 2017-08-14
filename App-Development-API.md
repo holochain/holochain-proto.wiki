@@ -246,7 +246,7 @@ This function retrieves an entry from the local chain or the DHT.
 
 #### Optional Parameters[*](Optional_Parameters)
   
-__StatusMask:__ `int` determines which status entries to return.  One or more of the following modifiers (added or OR'ed):
+__StatusMask:__ `int` If present, determines which status entries to return.  One or more of the following modifiers (added or OR'ed):
 
   - `HC.Status.Default` Default value. Equivalent to `HC.Status.Live`
   - `HC.Status.Live` Get the entry if it has been successfully committed, and not deleted. If the `hash` specified was modified, the chain will be followed so that the current live entry will instead be returned.
