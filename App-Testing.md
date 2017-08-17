@@ -61,7 +61,7 @@ hcdev scenario <your-scenario-directory-name-here>
 ```
 [Video showing tests being run](https://youtu.be/K1GPYY4imt0) (doesn't open new tab, maybe ctrl-click or w/e)
 
-Each test/scenario sub-directory should contain one test file for each role required to model the test. The Script requires the name of the scenario directory [my_app/test/\<scenarioName\>] as a parameter. Test filenames are automatically discovered.
+Each test/scenario sub-directory should contain one test file for each role required to model the test. The `scenario` command requires the name of the scenario directory [my_app/test/\<scenarioName\>] as a parameter. Test filenames are automatically discovered.
 
 Tests pass or fail on the basis of the *content* of messages passed between roles/nodes on the network. In order to test the content of messages passed between roles, it is necessary for tests to account for the *amount of time* it takes for messages to travel between nodes on the network. This is achieved with the `Time` parameter of the test object. If roles 1 and 2 are called *back* and *forth* respectively, then when *forth* sends a message, *back* should wait at least 50ms for checking to see if there are messages that contain the expected content. If the message has not yet arrived, then the test will fail.
 
@@ -74,7 +74,7 @@ You can add a _config.json file to the scenario directory of the following forma
 ```
 This allows you to set the gossip interval for your test, as well as a minimum duration that all the nodes should be kept running for the test to succeed, i.e. so other nodes that still have test pending can gossip with them.
 
-In the chat sample application you will find a [backnforth](https://github.com/holochain/holochat/tree/master/test/backnforth) scenario with two roles defined: person1 & person2.  Check out these examples to see how things work.
+In the chat sample application you will find a [backnforth](https://github.com/Holochain/holochat/tree/master/test/backnforth) scenario with two roles defined: person1 & person2.  Check out these examples to see how things work.
 
 #### Notes on the `Time` parameter:
 - if `Time` is null or 0, tests are executed in the order discovered in the test file
