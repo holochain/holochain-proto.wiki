@@ -57,7 +57,7 @@ Multi-node tests are can be though of as a scenario with a number of roles, wher
 To run a mulit-node scenario test, use this command:
 
 ```
-hcdev test <your-scenario-directory-name-here>
+hcdev scenario <your-scenario-directory-name-here>
 ```
 [Video showing tests being run](https://youtu.be/K1GPYY4imt0) (doesn't open new tab, maybe ctrl-click or w/e)
 
