@@ -1,6 +1,6 @@
 # Test Driven App Development
 
-The holochain system includes a testing harness that allows you to test your application functions.  In addition we have build an integration harness that, using [docker-compose](https://docs.docker.com/compose/), simultaneously runs a set of tests in separate virtual nodes.  We strongly recommend using both these tools for application development.
+The holochain system includes a testing harness that allows you to test your application functions.  In addition we have built integration that simultaneously runs a set of tests in separate virtual nodes.  We strongly recommend using both these tools for application development.
 
 ### Test Files
 A test file is essentially a collection of function calls into your application with specified inputs and expected outputs, or error values.  A test file consists of an array of json test objects of the form:
@@ -52,7 +52,7 @@ You can run a single test file with: `hcdev test <test-name>` (note you don't ne
 
 ### Muilt-node tests (scenarios)
 
-Multi-node tests are can be though of as a scenario with a number of roles, where each role represents one node in the multi-node test, and is defined by a test file in the scenario sub-directory. To run multi-node scenario tests you must first have [installed docker and docker-compose](Docker-Installation-for-Developers).
+Multi-node tests are can be though of as a scenario with a number of roles, where each role represents one node in the multi-node test, and is defined by a test file in the scenario sub-directory.
 
 To run a mulit-node scenario test, use this command:
 
