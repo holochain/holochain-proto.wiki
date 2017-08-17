@@ -61,7 +61,7 @@ Will run all the tests.  Additionally you can specify a single test file with:
 
 ## hcdev scenario 
 
-``` hcdev test <scenario-name>```
+``` hcdev scenario <scenario-name>```
 
 This command runs the multi-node scenario testing harness.  `<scenario-name>` should be a scenario from your `test` directory.  Please see the [Test Driven App Development](App-Testing) for documentation on how to write scenario test.
 
