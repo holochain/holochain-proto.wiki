@@ -15,6 +15,7 @@ A test file is essentially a collection of function calls into your application 
     Err:    string      // the expected error to match against
     Regexp: string      // the expected out to match again (regular expression)
     Time:   int         // delay in millis before running this test (useful for multi-node testing)
+    Raw:    bool        // set to true if we should ignore FnName and just call input as raw code in the Ribosome, useful for testing helper functions and validation functions, or doing more complex testing
  },
  {
    ...
