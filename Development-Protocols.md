@@ -15,13 +15,14 @@ We use **test driven development**. When you add a new function or feature, be s
 All Go code must be formatted with [gofmt](https://blog.golang.org/go-fmt-your-code).
 To make this easier consider using a [git-hook](https://gist.github.com/timotree3/d69b0fb90c8affbd705765abeabc489d#file-pre-commit) or configuring your editor with one of these:
 
-| [Emacs][] | [vim][] | [Sublime][] | [Eclipse][] |
-| --------- | ------- | ----------- | ----------- |
+| [Emacs][] | [vim][] | [Sublime][] | [Eclipse][] | [SublimeText3][] |
+| --------- | ------- | ----------- | ----------- | ---------------- |
 
 [Emacs]: https://github.com/dominikh/go-mode.el
 [vim]: https://github.com/fatih/vim-go
 [Sublime]: https://github.com/DisposaBoy/GoSublime
 [Eclipse]: https://github.com/GoClipse/goclipse
+[SublimeText3]: https://github.com/DisposaBoy/GoSublime
 
 For Atom, you could try this [package](https://atom.io/packages/save-commands) but it requires some configuration.
 
