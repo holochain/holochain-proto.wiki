@@ -70,10 +70,14 @@ You can add a _config.json file to the scenario directory of the following forma
 ``` json
 {
     "GossipInterval":500,
-    "Duration":3
+    "Duration":3,
+    "Clone":[{"Role":"sender","Number":20}]
 }
 ```
-This allows you to set the gossip interval for your test, as well as a minimum duration that all the nodes should be kept running for the test to succeed, i.e. so other nodes that still have test pending can gossip with them.
+This config file allows you:
+ - set the gossip interval for your test
+ - a minimum duration that all the nodes should be kept running for the test to succeed, i.e. so other nodes that still have tests pending can gossip with them.
+ - a list of roles for which you want multiple clones to run at the same time, plus the count of clones of that role.
 
 In the chat sample application you will find a [backnforth](https://github.com/Holochain/holochat/tree/master/test/backnforth) scenario with two roles defined: person1 & person2.  Check out these examples to see how things work.
 
