@@ -14,12 +14,13 @@ USAGE:
    hcadmin [global options] command [command options] [arguments...]
 
 VERSION:
-   0.0.1 (holochain 12)
+   0.0.2 (holochain 15)
 
 COMMANDS:
      init, i    setup the holochain service
      dump, d    display a text dump of chain and/or dht data
      join, j    joins a holochain by copying an instance from a source and generating genesis blocks
+     bridge, b  allows to-chain to make calls to functions in from-chain
      status, s  display information about installed chains
      help, h    Shows a list of commands or help for one command
 
@@ -45,7 +46,13 @@ This command creates a `~/.holochain` directory (by default, which you can overr
 
 ```hcadmin join <path-to-holochain-source> <chain-name>```
 
-Use the command to join an existing holochain. Note: this function will be replaced by the holochain package manager still in development.
+Use this command to join an existing holochain. Note: this function will be replaced by the holochain package manager still in development.
+
+## hcadmin bridge
+
+```hcadmin bridge <from-chain-name> <to-chain-name> [--bridgeFromAppData <data>] [--bridgeToAppData <data>]```
+
+Bridging allows the *from* chain to make calls to the *to* chain if they were designed to do so.  For example our holochat application can be bridged to our *dpki* app for identity management.
 
 ## hcadmin status
 To see what holochains are installed on your system, just type ```hcadmin status```. You'll get a result showing each chain name and the the ID/hash of the DNA of the chain.
