@@ -20,7 +20,7 @@ COMMANDS:
      init, i    setup the holochain service
      dump, d    display a text dump of chain and/or dht data
      join, j    joins a holochain by copying an instance from a source and generating genesis blocks
-     bridge, b  allows to-chain to make calls to functions in from-chain
+     bridge, b  allows from-chain to make calls to functions in to-chain
      status, s  display information about installed chains
      help, h    Shows a list of commands or help for one command
 
