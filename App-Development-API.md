@@ -25,6 +25,8 @@ There are two kinds of values that are available to your application, system glo
 
 ## System Functions
 
+These are the functions that are available for your application to call:
+
 ### `property(name)`
 Returns the an application property.  These properties are defined by the app developer. It returns values from the DNA file that you set as properties of your application (e.g. Name, Language, Description, Author, etc.).
 
@@ -40,7 +42,6 @@ The value of the property.
 ``` javascript
 var language=property("language")
 ```
-
 ### `makeHash(entryData)`
 Use this function to make a hash of the given entry data.  This is the same hash value that would be return if `entryData` were passed to `commit` and by which an entry of this type would be retrievable from the DHT using `get`.
 
