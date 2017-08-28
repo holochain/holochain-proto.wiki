@@ -303,6 +303,9 @@ If present, this option allows you to specify what information about the entry w
 - `HC.GetMask.Sources` Include, in the return value, an array of hashes of Node IDs of nodes who have committed this `hash`. Returned as property `Sources` of the return value object. 
 - `HC.GetMask.All` Equivalent to `HC.GetMask.Entry` or'ed with `HC.GetMask.EntryType` or'ed with `HC.GetMask.Sources`
 
+__Local:__ `boolean`
+If set to true, this option indicates that the get refers to the local chain only.  This allows you to retrieve specific entries from your chain, which includes private entries that aren't published to the DHT.
+
 #### Returns
 If only `GetMask` value specified or only `Entry` is specified the the return value will be the actual entry value.  Otherwise the return value will be an object with properties of the same name as the mask name.
 
@@ -328,7 +331,6 @@ outputs:
 ```
 {"Entry":"I can haz cheezburger?","EntryType":"meow","Sources":["QmYNd9qnTaGenVF64b7bE1inFkERwzPZxDhYiDU4iM18XF"]}
 ```
-
 
 #### Related Items
 getLink
