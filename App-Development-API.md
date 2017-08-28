@@ -130,6 +130,25 @@ outputs:
 [{"Side":0,"ToApp":"QmY8Mzg9F69e5P9AoQPYat655HEhc1TVGs11tmfNSzkqto"},{"Token":"0393828348751323","Side":1}]
 ```
 
+TODO!
+### `sign()`
+#### property
+#### Returns
+#### Examples
+
+``` javascript
+sign()
+```
+
+### `verifySignature()`
+#### property
+#### Returns
+#### Examples
+
+``` javascript
+verifySignature()
+```
+
 ## Functions for Chain Actions (may have DHT side-effects)
 
 ### `commit(entryType,entryData)`
