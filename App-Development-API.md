@@ -308,7 +308,7 @@ If only `GetMask` value specified or only `Entry` is specified the the return va
 
 #### Examples
 
-assume `postHash` is the hash of a previous post.
+Assume `postHash` is the hash of a previous post. In this example we do a simple get with no options:
 
 ``` javascript
 var r = get(postHash)
@@ -320,9 +320,9 @@ outputs:
 "I can haz cheezburger?"`
 ```
 
+In this example we do a `get` with `GetMask` options:
 ``` javascript
 get(postHash,{GetMask:HC.GetMask.Entry+GetMask:HC.GetMask.EntryType+HC.GetMask.Sources})
-```
 ```
 outputs:
 ```
