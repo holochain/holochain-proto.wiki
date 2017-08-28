@@ -54,7 +54,9 @@ a *hash-string*
 
 ``` javascript
 debug(makeHash({"firstName":"Zippy","lastName":"Pinhead"}))
-
+```
+outputs:
+```
 QmYeinX5vhuA91D3v24YbgyLofw9QAxY6PoATrBHnRwbtt
 ```
 
@@ -72,7 +74,9 @@ N.A.
 
 ``` javascript
 debug(makeHash({"firstName":"Zippy","lastName":"Pinhead"}))
-
+```
+outputs:
+```
 QmYeinX5vhuA91D3v24YbgyLofw9QAxY6PoATrBHnRwbtt
 ```
 ### `call(zomeName, functionName, arguments)`
@@ -291,14 +295,19 @@ var r = get(postHash)
 debug(r)
 ```
 
-outputs: `"I can haz cheezburger?"`
-
+outputs:
+```
+"I can haz cheezburger?"`
+```
 
 ``` javascript
 get(postHash,{GetMask:HC.GetMask.Entry+GetMask:HC.GetMask.EntryType+HC.GetMask.Sources})
 ```
-
-returns: `{"Entry":"I can haz cheezburger?","EntryType":"meow","Sources":["QmYNd9qnTaGenVF64b7bE1inFkERwzPZxDhYiDU4iM18XF"]}`
+```
+outputs:
+```
+{"Entry":"I can haz cheezburger?","EntryType":"meow","Sources":["QmYNd9qnTaGenVF64b7bE1inFkERwzPZxDhYiDU4iM18XF"]}
+```
 
 
 #### Related Items
