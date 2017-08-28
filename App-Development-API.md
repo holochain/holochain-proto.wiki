@@ -12,8 +12,8 @@ There are two kinds of values that are available to your application, system glo
  - **`HC.LinkAction`** Object with link action value constants: `Add`, `Del` for use when committing Links entries.
  - **`HC.PkgReq`** Object with package request constants: `Chain`, `ChainOpt`, `EntryTypes`
  - **`HC.PkgReq.ChainOpt`** Object with package request `Chain` request constants: `None`, `Headers`, `Entries`, `Full` (see validation for example uses of these package request constants)
- - **`HC.Bridge.From`** Constant that will passed to bridgeGenesis in the side parameter
- - **`HC.Bridge.To`** Constant that will passed to bridgeGenesis in the side parameter
+ - **`HC.Bridge.From`** Constant that will passed to bridgeGenesis in the `side` parameter, and returned by `getBridges()`
+ - **`HC.Bridge.To`** Constant that will passed to bridgeGenesis in the `side` parameter, and returned by `getBridges()`
 
 ### Application Globals
  - **`App.Name`** holds the Name of this Holochain from the DNA.
