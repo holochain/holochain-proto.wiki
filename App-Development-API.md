@@ -118,8 +118,8 @@ bridge("QmY8Mzg9F69e5P9AoQPYat655HEhc1TVGs11tmfNSzkqh2","holodex","index",{messa
 This function allows your app to examine which bridges have been put in place.
 #### Returns
 An array of objects with a`Side` property that will be either: `HC.Bridge.To` or `HC.Bridge.From` depending which side of the bridge the app is on.  
-- If `Side` is *From*, i.e. this is the from app, then object will also contain a `ToApp` property with a hash of the app bridged to.
-- If `Side` is *To*, i.e. this is the from app, then object will also contain a `Token` property with the value of the token that gives access to *From* app.
+- If `Side` is *From*, i.e. this is the app making calls over the bridge, then object will also contain a `ToApp` property with a hash of the app bridged to.
+- If `Side` is *To*, i.e. this is the app receiving calls over the bridge, then object will also contain a `Token` property with the value of the token that gives access to *From* app.
 #### Examples
 
 ``` javascript
