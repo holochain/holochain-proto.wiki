@@ -276,7 +276,7 @@ See `send` command above for example.
 
 ## Functions for DHT query
 
-### `get`
+### `get(hash [, options])`
 This function retrieves an entry from the local chain or the DHT.
 
 #### Required Parameters
