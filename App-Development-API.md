@@ -236,11 +236,15 @@ remove(oldHash)
 
 ## Node-to-Node communication Functions
 
-### `send(to, message)`
+### `send(to, message [,options])`
 Sends a message to a node.
 
 ####  __to:__ *hash-string*
 ####  __message:__ *string*
+#### Optional Parameters[*](Optional_Parameters)
+- __Callback:__ `object` An object that indicates that this call should be made asynchronously, and specifies the callback function by these properties:
+  - __Function:__ `string` the name of a function to call back when the call completes or times out.
+  - __ID:__ `string` an id that will be passed to your callback function to identify the particular call
 
 #### Returns
 
@@ -248,6 +252,7 @@ The return value of this function will be what ever is returned by the `receive`
 
 #### Examples
 
+Synchronous send:
 ``` javascript
 var agentHash = send(toHash,{type:"ping"});
 
@@ -258,6 +263,18 @@ function receive(from,msg) {
     }
     return "unknown type"
 }
+```
+Asynchronous send:
+``` javascript
+function asyncPing(message,id) {
+  debug("async result of message id "+id+" was: "+JSON.stringify(message))
+}
+
+send(destHash,{ping:"foobar"},{Callback:{Function:"asyncPing",ID:"123"}})
+```
+outputs something like:
+```
+async result of message id 123 was: QmVGtdTZdTFaLsaj2RwdVG8jcjNNcp1DE914DKZ2kHmXHx
 ```
 
 ### `receive(from, message)`
@@ -271,7 +288,7 @@ This function gets called by the system when a message is received by a node.  T
 The value you return from this function will be sent back to the node that sent you the message.
 
 #### Examples
-
+ javascript
 See `send` command above for example.
 
 ## Functions for DHT query
