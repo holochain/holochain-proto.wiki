@@ -92,7 +92,6 @@ the value that's returned by the given function
 ``` javascript
 call("clutter","post",{message:"this is a message"})
 ```
-
 ### `bridge(appDNAHash, zomeName, functionName, arguments)`
 Calls an bridged function from another app. `appDNAHash` is the application being called. Note that the application must have explicitly been bridged.  In development use `hcdev`'s `-bridgeTo` and `-bridgeFrom` options to setup bridging.  Just like in `send` , the `arguments` parameter is a string or an object/hash depending on the CallingType that was specified in the function's definition.
 
@@ -103,13 +102,30 @@ Calls an bridged function from another app. `appDNAHash` is the application bein
 
 #### Returns
 
-the value that's returned by the given function.
+the value that's returned by the given function on the other side of the bridge.
 
 #### Examples
 
 ``` javascript
 bridge("QmY8Mzg9F69e5P9AoQPYat655HEhc1TVGs11tmfNSzkqh2","holodex","index",{message:"this is a message"})
 ```
+
+### `getBridges()`
+This function allows your app to examine which bridges have been put in place.
+#### Returns
+An array of objects with a`Side` property that will be either: `HC.Bridge.To` or `HC.Bridge.From` depending which side of the bridge the app is on.  
+- If `Side` is *From*, i.e. this is the from app, then object will also contain a `ToApp` property with a hash of the app bridged to.
+- If `Side` is *To*, i.e. this is the from app, then object will also contain a `Token` property with the value of the token that gives access to *From* app.
+#### Examples
+
+``` javascript
+debug(JSON.stringify(getBridges()))
+```
+outputs:
+```
+[{"Side":0,"ToApp":"QmY8Mzg9F69e5P9AoQPYat655HEhc1TVGs11tmfNSzkqto"},{"Token":"0393828348751323","Side":1}]
+```
+
 ## Functions for Chain Actions (may have DHT side-effects)
 
 ### `commit(entryType,entryData)`
@@ -275,7 +291,7 @@ var r = get(postHash)
 debug(r)
 ```
 
-returns: `"I can haz cheezburger?"`
+outputs: `"I can haz cheezburger?"`
 
 
 ``` javascript
