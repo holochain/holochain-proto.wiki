@@ -214,9 +214,69 @@ The update options is an object that must have at least one (but can have both) 
 updateAgent({Identity:"newemail@example.com",Revocation:"sample revocation reason"})
 ```
 
-### `query` (still being implemented for direct query your local chain)
+### `query([options])`
+Keep in mind that you will want to retrieve most data from the DHT (shared data space), so that you are seeing what the rest of the nodes on your holochain are seeing. However, there are times you will want to query private data fields, or package up up data from your source chain for sending. In those cases you can use this function.
 
-Keep in mind that you will want to retrieve most data from the DHT (shared data space), so that you are seeing what the rest of the nodes on your holochain are seeing. However, there are times you will want to query private data fields, or package up up data from your source chain for sending. Use this function.
+#### Optional Parameters[*](Optional_Parameters)
+
+The query options consist of an object of the follow form:
+```
+{
+ Return:{
+    Hashes: <bool>,
+    Entries: <bool>,  // <-- default true
+    Headers: <bool>,
+    },
+ Constrain: {
+ 
+    // limit to one or more entry types
+    EntryTypes: <array-of-string>
+        
+    // for searching content of string data format just use a string
+    // for searching content of json data format pass in an object with fields 
+    Contains: <string>|{<fieldName>:<value>...}
+    Equals:   <string>| {<fieldName>:<value>...}
+    Matches:  <regex>|{<fieldName>:<regex>...}
+
+    // limit to entries before or after a given hash (non-inclusive)
+    AfterHash: <entry-hash>    // Alpha2
+    BeforeHash: <entry-hash>   // Alpha2
+    
+    // for pagination limit counts starting
+    Count: <int>,   
+    Page: <int>,
+        
+    Negate: <bool>,  // default = false  // Alpha2
+    },
+ Order: {
+   Ascending: <bool>  // default = false
+   Criteria: ByDate|ByField:<fieldname>    // Alpha2
+   }
+}
+```
+Note that some of the options have not yet been implemented and are scheduled for completion in alpha 2.
+
+#### Returns
+`query` returns a list whose contents depend on what was chosen in the `Returns` option.  If a single option was chosen, then it will be a bare list consisting of that item type.  If more than than one return option was chosen, then it will be a list of items whose key will be the singluar name of that option, i.e. `Hash`, `Entry`, or `Header`.
+
+#### Examples
+Here is an example of choosing a single `Return` option:
+``` javascript
+debug(query({Return:{Hashes:true},Constrain:{EntryTypes:["posts"]}}))
+```
+outputs something like:
+```
+["QmSwMfay3iCynzBFeq9rPzTMTnnuQSMUSe84whjcC9JPAo","QmfMPAEdN1BB9imcz97NsaYYaWEN3baC5aSDXqJSiWt4e6"]
+```
+Here is an example of choosing multiple `Return` options:
+
+``` javascript
+debug(query({Return:{Hashes:true,Entries:true},Constrain:{EntryTypes:["posts"],Count:1}}))
+```
+outputs something like:
+```
+[{"Entry":{"message":"this is my test post"},"Hash":"QmSwMfay3iCynzBFeq9rPzTMTnnuQSMUSe84whjcC9JPAo"}]
+```
 
 ### `remove(entry, message)`
 
