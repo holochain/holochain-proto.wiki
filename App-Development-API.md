@@ -278,6 +278,16 @@ outputs something like:
 [{"Entry":{"message":"this is my test post"},"Hash":"QmSwMfay3iCynzBFeq9rPzTMTnnuQSMUSe84whjcC9JPAo"}]
 ```
 
+Here is an example of searching for content in JSON structured entries:
+
+``` javascript
+debug(query({Constrain:{EntryTypes:["posts"],Contains:{"message":"test"}}))
+```
+might output something like:
+```
+[{"message":"this is my test post"},{"message":"I passed the test!"}]
+```
+
 ### `remove(entry, message)`
 
 Commits a DelEntry to the local chain with given delete message, and, if the entry type of `entry` is not private, moves the entry to the `Deleted` status on the DHT.
