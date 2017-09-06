@@ -11,7 +11,10 @@
     * $HOME/Scripts/screen.mattermost
 
 ### Integrations
-* mattermost-github
+* Zapier
+  * github integration
+  
+* mattermost-github - DID NOT USE - OBSOLETE IGNORE
   * https://github.com/softdevteam/mattermost-github-integration
   * cloned to
     * $HOME/mattermost-github
