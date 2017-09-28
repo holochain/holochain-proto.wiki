@@ -42,10 +42,13 @@ The value of the property.
 ``` javascript
 var language=property("language")
 ```
-### `makeHash(entryData)`
+### `makeHash(entryType, entryData)`
 Use this function to make a hash of the given entry data.  This is the same hash value that would be return if `entryData` were passed to `commit` and by which an entry of this type would be retrievable from the DHT using `get`.
 
-#### __entryData:__ *string* or *object*
+#### __entryType:__ *string*
+
+#### __entryData:__ *string* or *object* or *any-type*
+The type of this parameter depends on the entry format of entry.  If it's a string entry format then the type must be string.  If it's a JSON entry format, then it can by any type, and the value will get appropriately converted to JSON.  If the is a links format entry, then the type must by a JSON object.
 
 #### Returns
 
@@ -54,7 +57,7 @@ a *hash-string*
 #### Examples
 
 ``` javascript
-debug(makeHash({"firstName":"Zippy","lastName":"Pinhead"}))
+debug(makeHash("profile", {"firstName":"Zippy","lastName":"Pinhead"}))
 ```
 outputs:
 ```
@@ -159,7 +162,8 @@ Attempts to commit an entry to your local, source chain. It will cause callback 
 
 #### __entryType:__ *string*
 
-#### __entryData:__ *string* or *object*
+#### __entryData:__ *string* or *object* or *any-type*
+The type of this parameter depends on the entry format of entry.  If it's a string entry format then the type must be string.  If it's a JSON entry format, then it can by any type, and the value will get appropriately converted to JSON.  If the is a links format entry, then the type must by a JSON object.
 
 #### Returns
 
