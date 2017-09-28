@@ -424,11 +424,11 @@ outputs:
 ```
 
 #### Related Items
-getLink
+getLinks
 
 TODO:links
 
-### `getLink(base, tag [, options])`
+### `getLinks(base, tag [, options])`
 
 Retrieves a list of links tagged as `tag` on `base` from the DHT.  Options is hash map of values.  Currently the options are:
 - `Load: *boolean*` which if set to true tells the library to resolve get the entry values of the links.  
@@ -436,13 +436,12 @@ Retrieves a list of links tagged as `tag` on `base` from the DHT.  Options is ha
 
 ####  __base:__ *hash-string*
 ####  __tag:__ *string*
+if *tag* is the empty string returns all the links on the base.
 
 #### Returns
-Returns an *object* which is has an error or a list of links.
+Returns an *array* which is a list of links, or, if an error, an *object* that will have the form: `{name:"HolochainErr",message:<some error message>}`
 
-If an error, the *object* will have the form: `{name:"HolochainErr",message:<some error message>}`
-
-With options as `{Load: false}` (which is the default) returns a list of the form `{Links: [{H:"QmY..."},..]}`  With options as `{Load: true }` returns a list of the form `{Links: [{H:"QmY...",E:"<entry value here>"},..]}`
+With options as `{Load: false}` (which is the default) returns a list of the form `[{Hash:"QmY..."},..]`  With options as `{Load: true }` returns a list of the form `Links: [{Hash:"QmY...",EntryType:"<entry-type>",Entry:"<entry value here>"},..]}`  If the query was run with an empty tag, then the list will also include the Tag.
 
 #### Examples
 
