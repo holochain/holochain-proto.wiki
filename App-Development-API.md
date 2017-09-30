@@ -43,7 +43,7 @@ The value of the property.
 var language=property("language")
 ```
 ### `makeHash(entryType, entryData)`
-Use this function to make a hash of the given entry data.  This is the same hash value that would be return if `entryData` were passed to `commit` and by which an entry of this type would be retrievable from the DHT using `get`.
+Use this function to make a hash of the given entry data.  This is the same hash value that would be returned if `entryData` were passed to `commit` and by which an entry of this type would be retrievable from the DHT using `get`.
 
 #### __entryType:__ *string*
 
@@ -101,7 +101,7 @@ the value that's returned by the given function
 call("clutter","post",{message:"this is a message"})
 ```
 ### `bridge(appDNAHash, zomeName, functionName, arguments)`
-Calls an bridged function from another app. `appDNAHash` is the application being called. Note that the application must have explicitly been bridged.  In development use `hcdev`'s `-bridgeTo` and `-bridgeFrom` options to setup bridging.  Just like in `send` , the `arguments` parameter is a string or an object/hash depending on the CallingType that was specified in the function's definition.
+Calls a bridged function from another app. `appDNAHash` is the application being called. Note that the application must have explicitly been bridged.  In development use `hcdev`'s `-bridgeTo` and `-bridgeFrom` options to setup bridging.  Just like in `send` , the `arguments` parameter is a string or an object/hash depending on the CallingType that was specified in the function's definition.
 
 #### __appDNAHash:__ *hash-string*
 #### __zomeName:__ *string*
@@ -171,7 +171,7 @@ a *hash-string* of the entryData
 
 #### Examples
 
-This is an example of a function you might have in your DNA for committing a "post" entry in a blog or social-media-sharing type of app.  It illustrates two aspects of committing data to you local chain.  The first is committing a regular "data" style entry, and the second is committing holochain's linking type entry.  When you commit a post, you would probably also want to commit links on your identity hash for people to be able to look up a list of your posts. 
+This is an example of a function you might have in your DNA for committing a "post" entry in a blog or social-media-sharing type of app.  It illustrates two aspects of committing data to your local chain.  The first is committing a regular "data" style entry, and the second is committing holochain's linking type entry.  When you commit a post, you would probably also want to commit links on your identity hash for people to be able to look up a list of your posts. 
 ``` javascript
 function post(post) {
     var hash = commit("post",post);         // Commits the post entry to my source chain
@@ -219,7 +219,7 @@ updateAgent({Identity:"newemail@example.com",Revocation:"sample revocation reaso
 ```
 
 ### `query([options])`
-Keep in mind that you will want to retrieve most data from the DHT (shared data space), so that you are seeing what the rest of the nodes on your holochain are seeing. However, there are times you will want to query private data fields, or package up up data from your source chain for sending. In those cases you can use this function.
+Keep in mind that you will want to retrieve most data from the DHT (shared data space), so that you are seeing what the rest of the nodes on your holochain are seeing. However, there are times you will want to query private data fields, or package up data from your source chain for sending. In those cases you can use this function.
 
 #### Optional Parameters[*](Optional_Parameters)
 
