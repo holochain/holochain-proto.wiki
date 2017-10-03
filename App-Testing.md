@@ -93,6 +93,7 @@ In the chat sample application you will find a [backnforth](https://github.com/H
 > Note, it might make sense to implement both an automatic backnforth test generator, and also an asynchronous method of testing for the test message arrival (e.g. a message id)
 
 TODO: Document these special value:
+```
 output = strings.Replace(output, "%r1%", r1, -1)
 output = strings.Replace(output, "%r2%", r2, -1)
 output = strings.Replace(output, "%r3%", r3, -1)
@@ -101,3 +102,4 @@ output = strings.Replace(output, "%agent%", h.AgentHash().String(), -1)
 output = strings.Replace(output, "%agenttop%", h.AgentTopHash().String(), -1)
 output = strings.Replace(output, "%agentstr%", string(h.Agent().Identity()), -1)
 output = strings.Replace(output, "%key%", h.NodeIDStr(), -1)
+```
