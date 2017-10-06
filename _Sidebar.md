@@ -16,8 +16,6 @@
  - [DNA Reference](DNA-Reference)
  - [API Reference](App-Development-API)
  - [Test Driven App Development](App-Testing)
- - [Source Chain Operations (Personal Data)](Chain-Operations)
- - [DHT Operations (Shared Data)](DHT-Operations)
  - [Building in Lisp](Building-in-Lisp)
  - [Building in JavaScript](Building-in-JavaScript)
  - [Building User Interface](UI-Reference)
