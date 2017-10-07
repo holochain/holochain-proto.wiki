@@ -7,21 +7,35 @@ A test file is essentially a collection of function calls into your application 
 
 ```go
 [{
-    Convey: string      // a human readable description of the test's intent
-    Zome:   string      // the zome in which to find the function (not necessary if test is in a zome test directory)
-    FnName: string      // the application function to call
-    Input:  string      // the function's input
-    Output: string      // the expected output to match against (full match)
-    Err:    string      // the expected error to match against
-    Regexp: string      // the expected out to match again (regular expression)
-    Time:   int         // delay in millis before running this test (useful for multi-node testing)
-    Raw:    bool        // set to true if we should ignore FnName and just call input as raw code in the Ribosome, useful for testing helper functions and validation functions, or doing more complex testing
+	Convey:   string        // a human readable description of the tests intent
+	Zome:     string        // the zome in which to find the function
+	FnName:   string        // the application function to call
+	Input:    string        // the function's input
+	Output:   string        // the expected output to match against (full match)
+	Err:      string        // the expected error to match against
+	Regexp :  string        // the expected out to match again (regular expression)
+	Time:     time.Duration // offset in milliseconds from the start of the test at which to run this test.
+	Wait:     time.Duration // time in milliseconds to wait before running this test from when the previous ran
+	Exposure: string        // the exposure context for the test call (defaults to ZOME_EXPOSURE)
+	Raw:      bool          // set to true if we should ignore fnName and just call input as raw code in the Ribosome, useful for testing helper functions and validation functions, or doing more complex testing
+	Repeat:   int           // number of times to repeat this test, useful for scenario testing
  },
  {
    ...
  }
 ]
 ```
+
+## Replacement Strings
+`Input` and `Output` values can include special replacement values that allow you to substitute for various in-system values for your tests.
+
+* `%r1%`,`%r2%`,`%r3%`: the three most recent test results.
+* `%h%`,`%h1%`,`%h2%`,...: the hash of the nth entry on the source chain.  Allows you to test that value was committed.
+* `%dna%`: the DNA hash.
+* `%agent%`: the hash of the second entry on the chain which is always, the permanent agent entry.
+* `%agenttop%`: the hash of the most recent agent entry on the chain (because of key revocation or identity change).
+* `%agentstr%`: the contents of the current agent entry.
+* `%key%`: the node address or key, which is also a hash.
 
 ## Integrating tests into your holochain application
 A holochain application directory (with the test directory expanded) should look something like this:
@@ -92,14 +106,3 @@ In the chat sample application you will find a [backnforth](https://github.com/H
 > TODO
 > Note, it might make sense to implement both an automatic backnforth test generator, and also an asynchronous method of testing for the test message arrival (e.g. a message id)
 
-TODO: Document these special value:
-```
-output = strings.Replace(output, "%r1%", r1, -1)
-output = strings.Replace(output, "%r2%", r2, -1)
-output = strings.Replace(output, "%r3%", r3, -1)
-output = strings.Replace(output, "%dna%", h.DNAHash().String(), -1)
-output = strings.Replace(output, "%agent%", h.AgentHash().String(), -1)
-output = strings.Replace(output, "%agenttop%", h.AgentTopHash().String(), -1)
-output = strings.Replace(output, "%agentstr%", string(h.Agent().Identity()), -1)
-output = strings.Replace(output, "%key%", h.NodeIDStr(), -1)
-```
