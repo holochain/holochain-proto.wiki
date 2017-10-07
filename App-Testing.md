@@ -14,8 +14,8 @@ A test file is essentially a collection of function calls into your application 
 	Output:   string        // the expected output to match against (full match)
 	Err:      string        // the expected error to match against
 	Regexp :  string        // the expected out to match again (regular expression)
-	Time:     time.Duration // offset in milliseconds from the start of the test at which to run this test.
-	Wait:     time.Duration // time in milliseconds to wait before running this test from when the previous ran
+	Time:     int           // offset in milliseconds from the start of the test at which to run this test.
+	Wait:     int           // time in milliseconds to wait before running this test from when the previous ran
 	Exposure: string        // the exposure context for the test call (defaults to ZOME_EXPOSURE)
 	Raw:      bool          // set to true if we should ignore fnName and just call input as raw code in the Ribosome, useful for testing helper functions and validation functions, or doing more complex testing
 	Repeat:   int           // number of times to repeat this test, useful for scenario testing
