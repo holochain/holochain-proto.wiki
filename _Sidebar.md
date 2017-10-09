@@ -35,14 +35,5 @@
  - [Development Protocols](Development-Protocols)
  - [Documentation Protocols](Documentation-Protocols)
 
-#### System Launch and Testing (on Docker)
- - [Introduction](Holochain-Development-Introduction)
- - [[Docker Usage]]
- - [Dockerfiles: How and Why](dayzeerationale)
- - [Docker "Runtime" for an app](docker-app-runtime)
-
-#### Meta Rationales / Design documentation
- - [use cases for dockerfiles](Dockerfile-Design-by-Use-Case)
-
 #### Dev pages, need integrating into the wiki
 [Docker install for Devs](Docker-Installation-for-Developers)
