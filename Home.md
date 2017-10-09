@@ -1,7 +1,5 @@
 # Holochain Documentation Wiki
 
-Want to understand holochains?
-
 <!-- TOC depthFrom:2 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [Overview](#overview)
