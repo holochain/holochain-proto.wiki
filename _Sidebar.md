@@ -24,12 +24,6 @@
 
 <!-- - [Building in P3](Building-in-P3) -->
 
-#### System Launch and Testing (on Docker)
- - [Introduction](Holochain-Development-Introduction)
- - [[Docker Usage]]
- - [Dockerfiles: How and Why](dayzeerationale)
- - [Docker "Runtime" for an app](docker-app-runtime)
-
 #### Command Line Tools
  - [Overview](command-line-tools)
  - ['hcadmin' Command line usage](hcadmin-Command)
@@ -40,6 +34,12 @@
 #### Practices & Protocols
  - [Development Protocols](Development-Protocols)
  - [Documentation Protocols](Documentation-Protocols)
+
+#### System Launch and Testing (on Docker)
+ - [Introduction](Holochain-Development-Introduction)
+ - [[Docker Usage]]
+ - [Dockerfiles: How and Why](dayzeerationale)
+ - [Docker "Runtime" for an app](docker-app-runtime)
 
 #### Meta Rationales / Design documentation
  - [use cases for dockerfiles](Dockerfile-Design-by-Use-Case)
