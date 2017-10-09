@@ -1,5 +1,5 @@
 #### Intro
- - [Technical Overview](http://github.com/metacurrency/holochain/wiki)
+ - [Home](http://github.com/metacurrency/holochain/wiki)
  - [Architectural Details](Architecture)
  - [Installation](../#installation)
  - [Glossary & Key Terms](Glossary)
