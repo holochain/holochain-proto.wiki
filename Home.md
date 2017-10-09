@@ -1,5 +1,3 @@
-# Holochain Documentation Wiki
-
 <!-- TOC depthFrom:2 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [Overview](#overview)
