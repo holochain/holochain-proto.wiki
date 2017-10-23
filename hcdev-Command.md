@@ -61,7 +61,7 @@ OPTIONS:
 ```
 This command initializes a new application.  You can do this a number of ways:
 
-> Create an empty template app:  
+> **init** - Create an empty template app:  
 `hcdev init <app-name>`  
 This will create an empty directory hierarchy with a minimal DNA file in `dna/dna.json`
 
