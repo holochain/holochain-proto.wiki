@@ -14,6 +14,6 @@ TODO-Alpha 1 commitments
 ### [Alpha 2](https://github.com/metacurrency/holochain/milestone/8) --  Pioneer
 TODO-Alpha 2 commitments
 
-## [Beta](https://github.com/metacurrency/holochain/milestone/11)
+## [Beta 0](https://github.com/metacurrency/holochain/milestone/11) -- Homestead
 
 API Stable with commitment to backward compatibility.
