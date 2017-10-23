@@ -45,6 +45,20 @@ GLOBAL OPTIONS:
 You can also get help on any of the sub-commands by calling hcdev help structured like this: ```hcdev <command> help```
 
 ## hcdev init
+```bash
+NAME:
+   hcdev init - initialize a holochain app directory: interactively, from a scaffold file or clone from another app
+
+USAGE:
+   hcdev init [command options] <name>
+
+OPTIONS:
+   --interactive         interactive initialization
+   --test                initialize built-in testing app
+   --clone value         path from which to clone the app
+   --scaffold value      path to a scaffold file from which to initialize the app
+   --cloneExample value  example from github.com/holochain to clone from
+```
 This command initializes a new application.  You can do this a number of ways:
 
 1. Create an empty template app:
