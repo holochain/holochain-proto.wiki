@@ -21,6 +21,7 @@
  - [Remote Developer Space](remote-dev-space)
  - [Sample Apps](https://github.com/Holochain)
  - [Mixins](https://github.com/Holochain/mixins)
+ - [Packaging your App for Distribution](packaging-app-for-distribution)
 
 <!-- - [Building in P3](Building-in-P3) -->
 
