@@ -12,7 +12,7 @@ If you have more questions for our FAQ, please make a suggestion.
 * [How is a Holochain different from a blockchain?](#how-is-a-holochain-different-from-a-blockchain)
 * [How is a Holochain different from a DHT (Distributed Hash Table)?](#how-is-a-holochain-different-from-a-dht-distributed-hash-table)
 * [What kind of projects is Holochain good for?](#what-kind-of-projects-is-holochain-good-for)
-* [When NOT to Use Holochain](#when-not-to-use-holochain)
+* [When NOT to use Holochain](#when-not-to-use-holochain)
 * [What is Holochain's Consensus Algorithm?](#what-is-holochains-consensus-algorithm)
 * [Can you run a cryptocurrency on a Holochain?](#can-you-run-a-cryptocurrency-on-a-holochain)
 
@@ -28,7 +28,7 @@ If you have more questions for our FAQ, please make a suggestion.
   3. **DHT** (Distributed Hash Table) leverages cryptographic hashes for content addressable storage, while randomizing of interactions by hashing into neighborhoods to impede collusion, and processing validation #1 and #2 to store data on the DHT.
 
 ### Holographic Storage
-Every node has a resilient sample of the whole. Like cutting a hologram, if you were to cut the network in half (make it so half the nodes were isolated from the other half), you would have two, whole, functioning systems, not two partial, broken systems.
+Every node has a resilient sample of the whole. Like cutting a hologram, if you were to cut the network in half (make it so half the nodes were isolated from the other half), you would have two whole, functioning systems, not two partial, broken systems.
 
 This seems to be the strategy used to create resilience in natural systems. For example, where is your DNA stored? Every cell carries its own copy, with different functions expressed based on the role of that cell.
 
@@ -37,7 +37,7 @@ Where is the English language stored? Every speaker carries it. People have diff
 If you keep cutting a hologram smaller and smaller eventually the image degrades enough to stop being recognizable, and depending on the resiliency rules for DHT neighborhoods, holochains would likely share a similar fate. Although, if the process of killing off the nodes was not instantaneous, the network may be able to keep reshuffling data per redundancy requirements to keep it alive.
 
 ### Holarchy
-Holochains are composable with each other into new levels of unification. In other words, holochains can build on decentralized capacities provided by other holochains, making new holistic patterns possible. Like bodies build new unity on holographic storage patterns that cells use for DNA, and a society build new unity on the holographic storage patterns of language, and so on.
+Holochains are composable with each other into new levels of unification. In other words, Holochains can build on decentralized capacities provided by other Holochains, making new holistic patterns possible. Like bodies build new unity on holographic storage patterns that cells use for DNA, and a society build new unity on the holographic storage patterns of language, and so on.
 
 *TODO: Share examples of how we're bootstrapping using a holochain of holochains, Decentralized PKI, peered index apps, tagging systems for locking top hashes, etc.*
 
