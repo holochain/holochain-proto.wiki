@@ -1,7 +1,7 @@
 * Create an nginx file to route ssl to any non ssl webapp
 for example, `/etc/nginx/sites-enabled/mySubdomain.holochain.net`
 
-here is an example:
+here is an example template:
 ```nginx
 server {
    listen         80;
@@ -79,4 +79,7 @@ ssl_certificate_key /etc/letsencrypt/live/### my URL DOmain, e.g. chat.holochain
 }
 ```
 
+* run certbot with sudo, as in the instructions
+
+* run `sudo service nginx reload`
 
