@@ -1,5 +1,5 @@
 * Create an nginx file to route ssl to any non ssl webapp
-for example, `/etc/nginx/sites-enabled/mySubdomain.holochain.net`
+  for example, `/etc/nginx/sites-enabled/mySubdomain.holochain.net`
 
 here is an example template:
 ```nginx
