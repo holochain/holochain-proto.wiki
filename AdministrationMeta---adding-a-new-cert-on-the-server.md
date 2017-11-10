@@ -79,7 +79,7 @@ ssl_certificate_key /etc/letsencrypt/live/### my URL DOmain, e.g. chat.holochain
 }
 ```
 
-* run certbot with sudo, as in the instructions
+* run certbot with sudo, as in the instructions here: https://certbot.eff.org/#ubuntuxenial-nginx
 
 * run `sudo service nginx reload`
 
