@@ -1,10 +1,14 @@
 * Create an nginx file to route ssl to any non ssl webapp
+for example, `/etc/nginx/sites-enabled/mySubdomain.holochain.net`
 
 here is an example:
 ```nginx
 server {
    listen         80;
-   server_name    chat.holochain.net;
+
+##### set the server_name to the subdomain you have chosen for your webapp
+   server_name    chat.holochain.net
+################
 
     if ($scheme != "https") {
         return 301 https://$host$request_uri;
@@ -21,7 +25,10 @@ upstream mattermost81 {
   }
 
 server {
-  error_log /home/holochain/mattermost/logs/error.log debug;
+########## set the log dir to your chosen log directory
+### maybe turn off debug when you are ready? (big files)
+  error_log /home/###my web apps user directory####/logs/error.log debug;
+##########
 
   listen 443;
   ### set the server name to the subdomain you wish to address the webapp, e.g. "chat.holochain.net"
@@ -72,7 +79,4 @@ ssl_certificate_key /etc/letsencrypt/live/### my URL DOmain, e.g. chat.holochain
 }
 ```
 
-set the upstream to the correct port for the webapp being served
-http://nginx.org/en/docs/http/ngx_http_upstream_module.html
 
-https://certbot.eff.org/#ubuntuxenial-nginx
