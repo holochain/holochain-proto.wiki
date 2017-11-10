@@ -7,7 +7,7 @@ server {
    listen         80;
 
 ##### set the server_name to the subdomain you have chosen for your webapp
-   server_name    chat.holochain.net
+   server_name    chat.holochain.net;
 ################
 
     if ($scheme != "https") {
