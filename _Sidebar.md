@@ -1,4 +1,4 @@
-***Please see our new documentation site at [developer.holochain.net](http://developer.holochain.net).***
+**Please see our new documentation site at [developer.holochain.net](http://developer.holochain.net).**
 
 #### Intro
  - [Home](http://github.com/metacurrency/holochain/wiki)
