@@ -99,4 +99,4 @@ Holochain is a part of a much larger vision for distributed computing to enable 
 ## A Note to End Users
 Coming soon there will be applications built to make it easy to use holochains as your distributed database for all your daily needs. Hopefully, these applications will be as easy to find, install, and use as any other software you can think of. However, at the moment, these apps don't exist and holochain is largely for developers trying to build these things for you. Check back in Q2 of 2017 for some cool applications.
 
-For now, please [enjoy our FAQ](FAQ). :)
+For now, please [enjoy our FAQ](http://developer.holochain.net/FAQ). :)
