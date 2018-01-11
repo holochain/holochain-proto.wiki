@@ -5,7 +5,7 @@
 
 #### External Links
  - [Go Docs API](https://godoc.org/github.com/metacurrency/holochain)
- - [App Development API](App-Development-API)
+ - [App Development API](https://developer.holochain.org/API_reference)
  - [Sample Apps](https://github.com/Holochain)
  - [Mixins](https://github.com/Holochain/mixins)
 
