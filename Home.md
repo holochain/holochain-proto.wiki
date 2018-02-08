@@ -1,5 +1,6 @@
 <!-- TOC depthFrom:2 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
+- [Developer Portal](http://developer.holochain.org)
 - [Overview](#overview)
 - [Shared Data Integrity](#shared-data-integrity)
 - [Beyond Blockchain Bottlenecks](#beyond-blockchain-bottlenecks)
