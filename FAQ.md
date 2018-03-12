@@ -4,7 +4,8 @@
 * [What kind of projects is Holochain good for?](#what-kind-of-projects-is-holochain-good-for)
 * [What is Holochain's consensus algorithm?](#what-is-holochains-consensus-algorithm)
 * [Can you run a cryptocurrency on Holochain?](#can-you-run-a-cryptocurrency-on-holochain)
-* [How is Holochain different from __________?](#how-is-holochain-different-from-__________)
+* [How is Holochain different from __________?](#how-is-holochain-different-from-__________)<!--                Add more below this line -->
+* [Is Holochain open source?](#is-holochain-open-source)
 * [How is Holochain more environmentally ethical than blockchain?](#how-is-holochain-more-environmentally-ethical-than-blockchain)
 * [How are data validated on Holochain?](#how-are-data-validated-on-holochain)
 * [What happens to data when a node leaves the network?](#what-happens-to-data-when-a-node-leaves-the-network)
@@ -108,6 +109,10 @@ There are two reasons Holochain is vastly more efficient than blockchain and mor
 ### How is Holochain different from __________?
 
 Please see our [Comparisons page](https://github.com/Holochain/holochain-proto/wiki/Comparisons).
+
+### Is Holochain open source?
+
+[Yes](https://github.com/Holochain/holochain-proto/#license)
 
 ### Can you run a cryptocurrency on Holochain?
 
