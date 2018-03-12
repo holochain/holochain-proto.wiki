@@ -5,7 +5,7 @@
 
 ***
 
-#### <a name="diff-blockchain">Q:</a> How is Holochain different from blockchain?
+h3. <a name="diff-blockchain">Q:</a> How is Holochain different from blockchain?
 
 Long before blockchains were [hash chains](https://en.wikipedia.org/wiki/Hash_chain) and [hash trees](https://en.wikipedia.org/wiki/Merkle_tree). These structures can be used to ensure tamper-proof data integrity as progressive versions or additions to data are made. These kinds of hashes are often used as reference points to ensure data hasn't been messed with — like making sure you're getting the program you meant to download, not some virus in its place.
 
