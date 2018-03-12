@@ -5,7 +5,7 @@
 * [What is Holochain's consensus algorithm?](#what-is-holochains-consensus-algorithm)
 * [Can you run a cryptocurrency on Holochain?](#can-you-run-a-cryptocurrency-on-holochain)
 * [How is Holochain different from __________?](#how-is-holochain-different-from-__________)<!--                Add more below this line -->
-* [What language is Holochain written in? What languages can I use to make Holochain apps?](#what-language-is-Holochain-written-in-what-languages-cans-i-use-to-make-Holochain-apps)
+* [What language is Holochain written in? What languages can I use to make Holochain apps?](#what-language-is-holochain-written-in-what-languages-cans-i-use-to-make-holochain-apps)
 * [Is Holochain open source?](#is-holochain-open-source)
 * [How is Holochain more environmentally ethical than blockchain?](#how-is-holochain-more-environmentally-ethical-than-blockchain)
 * [How are data validated on Holochain?](#how-are-data-validated-on-holochain)
