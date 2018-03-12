@@ -107,7 +107,7 @@ There are two reasons Holochain is vastly more efficient than blockchain and mor
 
 ### How is Holochain different from __________?
 
-Please see our [Comparisons page](https://github.com/Holochain/holochain-proto/wiki/comparisons).
+Please see our [Comparisons page](https://github.com/Holochain/holochain-proto/wiki/Comparisons).
 
 ### Can you run a cryptocurrency on Holochain?
 
