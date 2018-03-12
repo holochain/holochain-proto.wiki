@@ -4,7 +4,7 @@
 * [What kind of projects is Holochain good for?](#what-kind-of-projects-is-holochain-good-for)
 * [What is Holochain's consensus algorithm?](#what-is-holochains-consensus-algorithm)
 * [Can you run a cryptocurrency on Holochain?](#can-you-run-a-cryptocurrency-on-holochain)
-* [How is Holochain different than __________?](#how-is-holochain-different-than)
+* [How is Holochain different than __________?](#how-is-holochain-different-than-__________)
 * [How is Holochain more environmentally ethical than blockchain?](#how-is-holochain-more-environmentally-ethical-than-blockchain)
 * [How are data validated on Holochain?](#how-are-data-validated-on-holochain)
 * [What happens to data when a node leaves the network?](#what-happens-to-data-when-a-node-leaves-the-network)
