@@ -18,6 +18,8 @@ Check out the [Holochain Compare & Contrast spreadsheet](https://docs.google.com
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 
+Holochain is unique in that it utilized DHTs for collective data storage (?). Holochain also has a working Alpha version with a suite of working prototype and proof-of-concept apps.
+
 ## Hashgraph
 
 `Meta status: 2`
