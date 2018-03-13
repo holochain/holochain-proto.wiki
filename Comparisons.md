@@ -91,6 +91,8 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 |:-|
 | [**White paper**]()  |
 
+Holochain is a platform for distributed applications. IPFS is a platform/protocol for distributed file storage. It's possible that some Holochain apps will use IPFS for large, static file storage.
+
 ## ECSA
 
 `Meta status: 3`
