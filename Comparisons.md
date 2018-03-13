@@ -2,9 +2,25 @@
 
 **DISCLAIMER:** This page compares Holochain to various other decentralized data protocols and systems. _We can't guarantee the accuracy of claims made on this page about projects or software other than Holochain._ The purpose of this page is to further your understanding Holochain by comparing it to other projects you might already be familiar with, not to teach you about those other projects. To learn about those other projects, please review their resources instead; links to their websites and white papers are provided.
 
-To read about how Holochain compares to blockchain, please see the [FAQ](https://github.com/Holochain/holochain-proto/wiki/FAQ).
+#
 
-Check out the [Holochain Compare & Contrast spreadsheet](https://docs.google.com/spreadsheets/d/1qusS2BohF0_W-vrNrIx7K1_faq8KDFoq_pCnMiSbSTc) to see and contribute to more comparisons.
+### Comparisons
+
+* [Hashgraph](#hashgraph)
+* [IOTA](#iota)
+* [Substatum](#substratum)
+* [IPFS](#ipfs)
+* [ECSA](#ecsa)
+* [Urbit](#urbit)
+* [Radix](#radix)
+* [Byteball](#byteball)
+* [DAT Project](#dat-project)
+* [DADI](#dadi)
+* [Todachain](#todachain)
+* [Scuttlebutt](#scuttlebutt)
+* [Maidsafe](#maidsafe)
+* [Blockstack](#blockstack)
+* [EOS](#eos)
 
 ***
 
@@ -221,3 +237,7 @@ Yet another? Male to female ratio of the team: Maidsafe 20:3, Holo 19:9.
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |  |  |  |  |  |  |
+
+***
+
+Check out the [Holochain Compare & Contrast spreadsheet](https://docs.google.com/spreadsheets/d/1qusS2BohF0_W-vrNrIx7K1_faq8KDFoq_pCnMiSbSTc) to see and contribute to more comparisons.
