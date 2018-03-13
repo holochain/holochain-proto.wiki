@@ -71,7 +71,7 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 
 `Meta status: 3`
 
-| [Website]()  |
+| [Website](https://ipfs.io/)  |
 |:-|
 | [**White paper**]()  |
 
@@ -166,9 +166,9 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 
 `Meta status: 3`
 
-| [Website]()  |
+| [Website](https://www.scuttlebutt.nz/)  |
 |:-|
-| [**White paper**]()  |
+| [**Codebase**](https://github.com/ssbc/secure-scuttlebutt)  |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
