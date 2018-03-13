@@ -14,9 +14,9 @@ Check out the [Holochain Compare & Contrast spreadsheet](https://docs.google.com
 |:-|
 | [**White paper**](https://github.com/Holochain/holochain-proto/blob/develop/holochain.pdf)  |
 
-| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 
 ## Hashgraph
 
@@ -26,9 +26,9 @@ Check out the [Holochain Compare & Contrast spreadsheet](https://docs.google.com
 |:-|
 | [**White paper**]()  |
 
-| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ✔ | ✔ | ✔ | ✔ | ✔ | ✘ | ✘ |
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| ✔ | ✔ | ✔ | ✔ | ✔ | ✘ |
 
 Hashgraph: Here's a nice post about the differences between Holochain and Hashgraph: https://www.quora.com/Goodbye-Blockchain-Hello-Hashgraph-Is-that-true-if-hashgraph-becomes-open-source-What-about-holochain/answer/Matthew-Schutte?srid=h0bQI
 
@@ -44,9 +44,9 @@ Like blockchain, Hashgraph is a method of generating global consensus. We believ
 |:-|
 | [**White paper**]()  |
 
-| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ✔ | ✔ | ✘ | ✔ | ✔ | ✘ | ✘ |
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| ✔ | ✔ | ✘ | ✔ | ✔ | ✘ |
 
 IOTA (like many of the blockchain alternatives) is still limited to a transaction ledger. It does not do generalized computing or run distributed applications. It has one app - tokenization - and instead of having a single chain of blocks that everyone agrees on, it uses a more chaotic pattern, called the tangle, to ensure multiple nodes/people are still validating most transactions. The tangle is a DAG (Directed Acyclic Graph) instead of a chain, which still links hashes, but has multiple possible paths through its history. This allows IOTA to reduce some of the bottlenecks of having a single global ledger, because there are multiple "tops" to the tangle that you can connect your transaction(s) to. When enough others follow your path through to your new transactions, and build new ones on top of those, they will be considered validated and become a part of the the tangle's history.
 
@@ -60,9 +60,9 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 |:-|
 | [**White paper**]()  |
 
-| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-|  |  |  |  |  |  |  |
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+|  |  |  |  |  |  |
 
 ## IPFS
 
@@ -80,9 +80,9 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 |:-|
 | [**White paper**]()  |
 
-| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ✔ | ✔ | ✘ | ✔ | ✘ | ✘ | ✘ |
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| ✔ | ✔ | ✘ | ✔ | ✘ | ✘ |
 
 
 ## Urbit
@@ -93,9 +93,9 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 |:-|
 | [**White paper**]()  |
 
-| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✘ |
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
 
 ## Radix
 
@@ -105,9 +105,9 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 |:-|
 | [**White paper**]()  |
 
-| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ✔ | ✔ | ✔ | ✔ | ✔ | ✘ | ✘ |
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| ✔ | ✔ | ✔ | ✔ | ✔ | ✘ |
 
 
 ## Byteball
@@ -118,9 +118,9 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 |:-|
 | [**White paper**]()  |
 
-| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ✘ | ✘ | ✔ | ✔ | ✔ | ✘ | ✘ |
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| ✘ | ✘ | ✔ | ✔ | ✔ | ✘ |
 
 ## DAT Project
 
@@ -130,9 +130,9 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 |:-|
 | [**White paper**]()  |
 
-| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-|  |  |  |  |  |  |  |
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+|  |  |  |  |  |  |
 
 ## DADI
 
@@ -142,9 +142,9 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 |:-|
 | [**White paper**](https://docs.google.com/document/d/1hd1ZDb0NlJwJKbRGi8TGvadqgQZVngTxoOr397ERX24)  |
 
-| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-|  |  |  |  |  |  |  |
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+|  |  |  |  |  |  |
 
 ## Todachain
 
@@ -154,9 +154,9 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 |:-|
 | [**White paper**]()  |
 
-| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ✔ | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ |
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| ✔ | ✘ | ✘ | ✘ | ✔ | ✘ |
 
 
 ## Scuttlebutt
@@ -167,9 +167,9 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 |:-|
 | [**White paper**]()  |
 
-| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-|  |  |  |  |  |  |  |
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+|  |  |  |  |  |  |
 
 ## Maidsafe
 
@@ -179,9 +179,9 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 |:-|
 | [**White paper**]()  |
 
-| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-|  |  |  |  |  |  |  |
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+|  |  |  |  |  |  |
 
 Hey Chris, I can see why you'd make that comparison. First off, though, know that you don't have to buy a piece of hardware. You can close your eyes to the crowdfund and participate by simply downloading Holochain and installing the Holo app and participate using nothing but your own hardware. 
 
@@ -205,9 +205,9 @@ Yet another? Male to female ratio of the team: Maidsafe 20:3, Holo 19:9.
 |:-|
 | [**White paper**]()  |
 
-| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ✔ | ✔ | ✔ | ✔ | ? | ✔ | ✘ |
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| ✔ | ✔ | ✔ | ✔ | ? | ✔ |
 
 ## EOS
 
@@ -215,6 +215,6 @@ Yet another? Male to female ratio of the team: Maidsafe 20:3, Holo 19:9.
 |:-|
 | [**White paper**]()  |
 
-| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-|  |  |  |  |  |  |  |
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+|  |  |  |  |  |  |
