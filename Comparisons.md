@@ -10,9 +10,10 @@ Check out the [Holochain Compare & Contrast spreadsheet](https://docs.google.com
 
 ## Holochain itself
 
-| [Website](https://holochain.org)  |
+| [Website](https://holochain.org) |
 |:-|
-| [**White paper**](https://github.com/Holochain/holochain-proto/blob/develop/holochain.pdf)  |
+| [**White paper**](https://github.com/Holochain/holochain-proto/blob/develop/holochain.pdf) |
+| [**Codebase**](https://github.com/Holochain/holochain-proto) |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
