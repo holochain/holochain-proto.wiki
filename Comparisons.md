@@ -8,9 +8,7 @@ Check out the [Holochain Compare & Contrast spreadsheet](https://docs.google.com
 
 ***
 
-## Holochain
-
-`Meta status: 0`
+## Holochain itself
 
 | [Website](https://holochain.org)  |
 |:-|
@@ -50,9 +48,21 @@ Like blockchain, Hashgraph is a method of generating global consensus. We believ
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | ✔ | ✔ | ✘ | ✔ | ✔ | ✘ | ✘ |
 
-IOTA: IOTA (like many of the blockchain alternatives) is still limited to a transaction ledger. It does not do generalized computing or run distributed applications. It has one app - tokenization - and instead of having a single chain of blocks that everyone agrees on, it uses a more chaotic pattern, called the tangle, to ensure multiple nodes/people are still validating most transactions. The tangle is a DAG (Directed Acyclic Graph) instead of a chain, which still links hashes, but has multiple possible paths through its history. This allows IOTA to reduce some of the bottlenecks of having a single global ledger, because there are multiple "tops" to the tangle that you can connect your transaction(s) to. When enough others follow your path through to your new transactions, and build new ones on top of those, they will be considered validated and become a part of the the tangle's history.
+IOTA (like many of the blockchain alternatives) is still limited to a transaction ledger. It does not do generalized computing or run distributed applications. It has one app - tokenization - and instead of having a single chain of blocks that everyone agrees on, it uses a more chaotic pattern, called the tangle, to ensure multiple nodes/people are still validating most transactions. The tangle is a DAG (Directed Acyclic Graph) instead of a chain, which still links hashes, but has multiple possible paths through its history. This allows IOTA to reduce some of the bottlenecks of having a single global ledger, because there are multiple "tops" to the tangle that you can connect your transaction(s) to. When enough others follow your path through to your new transactions, and build new ones on top of those, they will be considered validated and become a part of the the tangle's history.
 
 Anyway... I don't think they've solved the problem of general computing. Both IOTA and Hashgraph are sort of partial steps from one single blockchain reality toward holochain. But they are still focused on data-centric consensus.
+
+## Substratum
+
+`Meta status: 3`
+
+| [Website](https://substratum.net/)  |
+|:-|
+| [**White paper**]()  |
+
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|  |  |  |  |  |  |  |
 
 ## IPFS
 
@@ -61,6 +71,18 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 | [Website]()  |
 |:-|
 | [**White paper**]()  |
+
+## ECSA
+
+`Meta status: 3`
+
+| [Website](https://economicspace.agency/)  |
+|:-|
+| [**White paper**]()  |
+
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| ✔ | ✔ | ✘ | ✔ | ✘ | ✘ | ✘ |
 
 
 ## Urbit
@@ -74,6 +96,19 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✘ |
+
+## Radix
+
+`Meta status: 3`
+
+| [Website](https://www.radixdlt.com/)  |
+|:-|
+| [**White paper**]()  |
+
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| ✔ | ✔ | ✔ | ✔ | ✔ | ✘ | ✘ |
+
 
 ## Byteball
 
@@ -105,11 +140,24 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 
 | [Website](https://dadi.cloud/)  |
 |:-|
-| [**White paper**](https://docs.google.com/document/d/1hd1ZDb0NlJwJKbRGi8TGvadqgQZVngTxoOr397ERX24/edit)  |
+| [**White paper**](https://docs.google.com/document/d/1hd1ZDb0NlJwJKbRGi8TGvadqgQZVngTxoOr397ERX24)  |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |  |  |  |  |  |  |  |
+
+## Todachain
+
+`Meta status: 3`
+
+| [Website](https://www.todachain.com/)  |
+|:-|
+| [**White paper**]()  |
+
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| ✔ | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ |
+
 
 ## Scuttlebutt
 
@@ -121,7 +169,7 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ✔ | ✔ | ✘ | ✔ | ✔ | ✘ | ✘ |
+|  |  |  |  |  |  |  |
 
 ## Maidsafe
 
@@ -147,4 +195,26 @@ SAFE also creates its own web browser and requires that adopters download it. Ho
 
 Another difference? They take a ton of VC, and so they don't need a crowdsale (even though, to competitively mine Safecoin, one would likely need to buy a ton of hardware from some other provider). 
 
-Yet another? Male to female ratio of the team: Maidsafe 20:3, Holo 19:9. 
+Yet another? Male to female ratio of the team: Maidsafe 20:3, Holo 19:9.
+
+## Blockstack
+
+`Meta status: 3`
+
+| [Website](https://blockstack.org)  |
+|:-|
+| [**White paper**]()  |
+
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| ✔ | ✔ | ✔ | ✔ | ? | ✔ | ✘ |
+
+## EOS
+
+| [Website](http://eos.io/)  |
+|:-|
+| [**White paper**]()  |
+
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source | Working alpha |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|  |  |  |  |  |  |  |
