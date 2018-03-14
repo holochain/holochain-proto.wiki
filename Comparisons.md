@@ -232,13 +232,21 @@ Yet another? Male to female ratio of the team: Maidsafe 20:3, Holo 19:9.
 
 ## EOS
 
+`Meta status: 2`
+
 | [Website](http://eos.io/)  |
 |:-|
-| [**White paper**]()  |
+| [**White paper**](https://github.com/EOSIO/Documentation/blob/master/TechnicalWhitePaper.md)  |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-|  |  |  |  |  |  |
+| ✔ |  |  |  | ? | ✔ |
+
+EOS is not really a potential competitor to Holo/Holochain, as it seems to be just another, faster blockchain. That doesn't even make it "good enough," I think. Holochain is fundamentally different, and capable of far more interesting things. Regardless of how well EOS does at gaining adoption (i.e., speculative investment) in the short-term, it seems unlikely to me to keep up with something like Holochain in the long-run. Then again, perhaps a super-blockchain project will have great importance in the future, but it will probably serve a different function than something like Holochain, so they may not be competing for the same market slice.
+
+EOS uses Blockchain and a global ledger that will always have scaling issues. 
+
+Native currency.
 
 ***
 
