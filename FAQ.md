@@ -5,7 +5,8 @@
 * [What is Holochain _not_ good for?](#what-is-holochain-not-good-for)
 * [What is Holochain's consensus algorithm?](#what-is-holochains-consensus-algorithm)
 * [Can you run a cryptocurrency on Holochain?](#can-you-run-a-cryptocurrency-on-holochain)
-* [How is Holochain different from __________?](#how-is-holochain-different-from-__________)<!--                Add more below this line -->
+* [How is Holochain different from __________?](#how-is-holochain-different-from-__________)
+* [Who is on the development team? What is their history and experience?](#who-is-on-the-development-team-what-is-their-history-and-experience)<!--                                                                                   Add more below this line -->
 * [What language is Holochain written in? What languages can I use to make Holochain apps?](#what-language-is-holochain-written-in-what-languages-can-i-use-to-make-holochain-apps)
 * [Is Holochain open source?](#is-holochain-open-source)
 * [How is Holochain more environmentally ethical than blockchain?](#how-is-holochain-more-environmentally-ethical-than-blockchain)
@@ -80,7 +81,7 @@ Sharing collaborative data without centralized control. Imagine a completely dec
 
 - **Collective Intelligence:** Governance, decision-making frameworks, feedback systems, ratings, currencies, annotations, or work flow systems.
 
-- ** Collaborative Applications:** Chats, Discussion Boards, Scheduling Apps, Wikis, Documentation, etc.
+- **Collaborative Applications:** Chats, Discussion Boards, Scheduling Apps, Wikis, Documentation, etc.
 
 - **Reputational or Mutual Credit Cryptocurrencies:** Currencies where issuance can be accounted for by actions of peers (like ratings), or through double-entry accounting are well-suited for holochains. Fiat currencies where tokens are thought to exist independent of accountability by agents are more challenging to implement on holochains.
 
@@ -124,6 +125,36 @@ There are two reasons Holochain is vastly more efficient than blockchain and mor
 ### How is Holochain different from __________?
 
 Please see the [Comparisons page](https://github.com/Holochain/holochain-proto/wiki/Comparisons).
+
+### Who is on the development team? What is their history and experience?
+
+* **Arthur Brock**  
+  _Architect_  
+  Contract coder since 1984, AI, online alternative currency system designer since 2001.
+
+* **Eric Harris-Braun**  
+  _Holochain Core_  
+  Contract coder since 1984, full time programmer since 1988, designer of peer-to-peer communication applications (glassbead.com) for many years, full-stack web developer, system design, framework design, etc.
+
+* **Nicolas Luck**  
+  _Holochain Core_  
+  16 years professional developer; 10 years C++, Qt; 6 years full-stack web developer with Rails, Angular, React; professional Scrum Master; former blockchain enthusiast.
+
+* **Philip Beadle**  
+  _Applications & Software Engineering_  
+  20 years software engineer, web developer, automation engineer.
+
+* **Connor Turland**  
+  _Applications_  
+  FIXME
+
+* **Raymond D. Powell**  
+  _Applications_  
+  37 years software engineer (26 professional), 22 years full-stack web developer.
+
+* **Sam Cooley**  
+  _DevOps_  
+  FIXME
 
 ### What language is Holochain written in? What languages can I use to make Holochain apps?
 
