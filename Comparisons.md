@@ -49,11 +49,54 @@ Holochain is unique in that it utilized DHTs for collective data storage (?). Ho
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | ✔ | ✔ | ✔ | ✔ | ✔ | ✘ |
 
-Hashgraph: Here's a nice post about the differences between Holochain and Hashgraph: https://www.quora.com/Goodbye-Blockchain-Hello-Hashgraph-Is-that-true-if-hashgraph-becomes-open-source-What-about-holochain/answer/Matthew-Schutte?srid=h0bQI
 
+##### Matt's answer from Quora:
+An important point is that different tools are appropriate for different jobs. In the world of “generating global consensus,” I see hashgraph as a big jump forward from blockchain.
+
+Holochain is trying to solve a different problem. We are not trying to generate “global consensus.”
+
+We are creating a broader architecture for facilitating social coordination. Our aim is truly distributed applications - applications that work at massive scale AND scope - and that place the individual user, not the network, at the center. We envision a world where individuals are able to fluidly bridge across applications, reading content out of one app and writing it into another. In this way, “sense-making” begins to move beyond the boundaries of a single “digital space and its digital rules” and becomes much more fluid and organic.
+
+Our design has been guided by a goal of enabling application ecosystems that adapt in response to the real lived experiences of individual users and of individual groups. We seek to enable appropriate social coherence (from the perspective of the participants) rather than global consensus.
+
+One of the primary advantages that a distributed system has is the fact that different actors see the world from different perspectives. In the natural world, this diversity of viewpoints is actually what makes ecosystems thrive. It makes delegation profitable, and is a requirement for regenerative systems.
+
+From our perspective, the cost of global consensus is that it loses this diversity - it is achieved by transforming a rich variety of perspective into a mono-perspective. There are instances where that choice may be a useful one, but for most coordination problems, global consensus feels like a solution that creates more problems than it solves.
+
+##### Will's additions:
 In short, Holochain is open source and agent centric, and Hashgraph is proprietary and data-centric. Hashgraph seems to be trying to do distributed global-consensus but do it much faster. With Holochain, we've skirted the limitations of global consensus by using a faster and more adaptable system.
 
 Like blockchain, Hashgraph is a method of generating global consensus. We believe global consensus is neither necessary nor desirable in most use cases and so have designed Holochain as a tool for the vast majority of human interactions that require less than global consensus. But more importantly, Holochain wasn’t designed to merely record a history of transactions, it was designed to create a broader infrastructure for facilitating social coordination via powerful, truly distributed apps. (You could say the same for IOTA, Stellar, and similar projects.) Also, Holochain is open source and Hashgraph is not.
+
+##### Art's answer:
+
+Hashgraph is one of the closest innovations to us that I've seen for people shifting from the blockchain mindset -- but there are a few gaps that I see (from my completely biased perspective).
+
+Notice that all their examples show the agents and who is doing what (A B C D E), so in the shift from data-centric blockchain toward agent-centric holochain, they are hybridizing.
+
+This is what enables them to create a consensus algorithm based on gossip about gossip, because it is looking at things from the perspective of EACH AGENT and then they somewhat arbitrarily say the median time something has been seen shall be its official time.
+
+So, they have made the partial mindshift from data-centric to agent-centric, and it is possible (likely even) that if we exposed all of our gossip data to the app level in holochain an app could do its own variant of hashgraph consensus (except that they patented it).
+
+But my questions are... why always the focus on consensus? Why only one reality? Why only one arbitrary formula for manufacturing that consensus? Aren’t there many settings where no consensus is needed? Or where it would be valuable to engage in a social process around disagreement?
+
+In holochain, you have implicit consensus when a data element saturates a majority of the DHT neighborhood where that data element resides. A later attempt to PUT that data to the DHT will produce a collision. But what if it is okay to have the collision, and just say "Okay, two people have now invented the Calculus." or whatever. So now you have two authors, with different timestamps, and histories, and so what?
+
+Well the "so what" comes into play when the data is a rival resource -- like a Twitter handle, a Domain Name, or a cryptocoin. Then you want to handle the collision differently and block the later addition telling them the name is already taken. For general computing on distributed apps, this covers 99.9% of use cases. And the way we implement currencies using agent-centric crypto-accounting instead of data-centric coins, this case never happens.
+
+So the only time you have to worry about consensus is if the collision happens BEFORE the DHT neighborhood got saturated with one implicit consensus. So if two people try to register the name at the same-ish time, how do you resolve it?
+
+Well, why should we pretend there's an absolute median time answer, rather than let the app builder decide.
+ - Maybe you start an auction and it goes to the highest bidder.
+ - Maybe you look at their reputation for community contribution and let the greatest contributor have it.
+ - Maybe you send them each a message to resolve the conflict with each other.
+ - Maybe you vote on it.
+
+The point is, that for the very small percentage of times you would have this kind of collision, why would you want to swallow the computational overhead on ALL OTHER non-colliding bits of data, and rule out the possibility of context appropriate "consensus" solutions by hard-coding in only one arbitrary approach.
+
+If 99.9% of data in distributed apps is non-rival, or non-conflicting, shouldn't we just trigger the special consensus resolution on that .1% of the cases and bear the (computational or social) cost of that overhead only on those cases?
+
+Since Blockchain grew up with it’s ONE APP being managing rival coins, everyone thinks consensus is at the heart of the matter. I would assert this also why blockchain doesn’t scale for doing generalized computation for dApps. They can barely scale coin transactions which are kind of a ridiculously simple app.
 
 ## IOTA
 
