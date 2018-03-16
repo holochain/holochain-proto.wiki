@@ -146,7 +146,7 @@ Please see the [Comparisons page](https://github.com/Holochain/holochain-proto/w
 
 * **Connor Turland**  
   _Applications_  
-  FIXME
+  7 years full-stack web developer. Rails, Data Visualization, Nodejs, React
 
 * **Raymond D. Powell**  
   _Applications_  
