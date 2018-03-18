@@ -259,7 +259,7 @@ SAFE also creates its own web browser and requires that adopters download it. Ho
 
 Another difference? They take a ton of VC, and so they don't need a crowdsale (even though, to competitively mine Safecoin, one would likely need to buy a ton of hardware from some other provider). 
 
-Yet another? Male to female ratio of the team: Maidsafe 20:3, Holo 19:9.
+Yet another? Men to women ratio of team members: Maidsafe 20:3, Holo 20:11.
 
 ## Blockstack
 
