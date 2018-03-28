@@ -113,6 +113,8 @@ Since Blockchain grew up with it’s ONE APP being managing rival coins, everyon
 IOTA (like many of the blockchain alternatives) is still limited to a transaction ledger. It does not do generalized computing or run distributed applications. It has one app - tokenization - and instead of having a single chain of blocks that everyone agrees on, it uses a more chaotic pattern, called the tangle, to ensure multiple nodes/people are still validating most transactions. The tangle is a DAG (Directed Acyclic Graph) instead of a chain, which still links hashes, but has multiple possible paths through its history. This allows IOTA to reduce some of the bottlenecks of having a single global ledger, because there are multiple "tops" to the tangle that you can connect your transaction(s) to. When enough others follow your path through to your new transactions, and build new ones on top of those, they will be considered validated and become a part of the the tangle's history.
 
 Anyway... I don't think they've solved the problem of general computing. Both IOTA and Hashgraph are sort of partial steps from one single blockchain reality toward holochain. But they are still focused on data-centric consensus.
+--------
+IOTA was created to provide a micro-transactional backbone to Internet of Things economies. Unlike Holochain, IOTA has a fixed currency supply based on the network’s foundational transaction. IOTA also uses a Directed Acyclic Graph (DAG) requiring a high degree of centralization to increase throughput beyond a 2,500 transaction/second limit. Moreover, its ability to scale has been hampered by scarcity of nodes on the network. In IOTA there are no transaction fees because agents do validation work to generate transactions, thus performing the function normally performed by mining blocks. But, in the absence of incentives for running full nodes, the IOT devices and wallets that make up the majority of the network are too light to enable competitive scalability without requiring specialized hardware for IOT devices. More recently, IOTA has been scrutinized for its centralized, closed-source “Coordinator” node run by the IOTA Foundation. 
 
 ## Substratum
 
@@ -125,6 +127,8 @@ Anyway... I don't think they've solved the problem of general computing. Both IO
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |  |  |  |  |  |  |
+
+Substratum operates more like Holo than Holochain, adding incentives to hosts of the decentralized web. Unlike Holochain, Substratum is not using its hosting ecosystem as an engine for the creation of distributed apps. They state no intention to fund, or provide tools for the creation of apps required for the anti-surveillance web (their main promise). Without having designed for flow between two crucial system components, there are unknowns around whether or not there is a market in place for such hosting. 
 
 ## IPFS
 
@@ -173,6 +177,7 @@ Holochain is a platform for distributed applications. IPFS is a platform/protoco
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | ✔ | ✔ | ✔ | ✔ | ✔ | ✘ |
 
+As of 3/28, Radix has not yet released its Economics White Paper that describes the incentives for running a full-node (comparable to the Holo ecosystem). Like Holochain, Radix has no native currency, but plans to have a low-volatility currency.
 
 ## Byteball
 
@@ -185,6 +190,8 @@ Holochain is a platform for distributed applications. IPFS is a platform/protoco
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | ✘ | ✘ | ✔ | ✔ | ✔ | ✘ |
+
+Byteball’s killer feature is conditional payments, whereby conditions are set for how the payee receives the money. If the condition is not met, the payor gets money back. These design constraints set the conditions for use cases like sports gambling, financial speculation, and buying/selling insurance based on negative events. Its native currency, Bytes are accordingly minted and distributed out of thin air, with the team distributing 99% of all bytes for free in cashback programs, referral rewards, and mass spamming. While Holochain has no native currency, the Holo fuel that pays for web hosting of Holochain applications has an elastic supply/demand formulate based on overall network capacity.
 
 ## DAT Project
 
@@ -209,6 +216,8 @@ Holochain is a platform for distributed applications. IPFS is a platform/protoco
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |  |  |  |  |  |  |
+
+Holo’s hosting ecosystem leverages the value of the network to make usage of Holochain apps free to end users, so that more and more people can access such applications and to incent development (since earning fuel means that one has earned web hosting). DADI’s model requires that one buy or earn tokens to use the decentralized web, recreating the high barriers of entry that Holochain circumvents and leaving no incentives for development within the network. The savings DADI touts for web companies seeking hosting on AWS, for example, is offloaded to consumers, making DADI an unlikely candidate for the many popular web services currently offered for free (e.g. Facebook, Twitter, Medium, etc.). 
 
 ## Todachain
 
@@ -247,9 +256,7 @@ Holochain is a platform for distributed applications. IPFS is a platform/protoco
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |  |  |  |  |  |  |
 
-Hey Chris, I can see why you'd make that comparison. First off, though, know that you don't have to buy a piece of hardware. You can close your eyes to the crowdfund and participate by simply downloading Holochain and installing the Holo app and participate using nothing but your own hardware. 
-
-Though, there's a good reason that we (full disclosure) are selling hardware. It actually highlights some other differences between Holo and Maidsafe. Where Maidsafe tethers a coin and mining to information and data stored, which requires speculation on large-scale adoption, Holo’s projections are based on estimates from the crowdsale of hosting boxes. Holo provides dedicated hardware specifically in order to be able to make these projections accurate. MaidSafe's estimate of mining rate over time depend on totally unexplained assumptions about the speed of network adoption and the amount of data stored. On Holo there is no mining and no tokens. This is because Holo fuel is a mutual credit currency that assigns credit limits according to a host's record of hosting services performed. 
+Where Maidsafe tethers a coin and mining to information and data stored, which requires speculation on large-scale adoption, Holo’s projections are based on estimates from the crowdsale of hosting boxes. Holo provides dedicated hardware specifically in order to be able to make these projections accurate. MaidSafe's estimate of mining rate over time depend on totally unexplained assumptions about the speed of network adoption and the amount of data stored. On Holo there is no mining and no tokens. This is because Holo fuel is a mutual credit currency that assigns credit limits according to a host's record of hosting services performed. 
 
 Another thing about Maidsafe is that they give no explanation in their whitepaper about their “transaction manager”, which is the underlying fabric that makes their entire system work. Holo’s underlying architecture, Holochain, is quite transparently detailed all over the web. https://holochain.org/ 
 
