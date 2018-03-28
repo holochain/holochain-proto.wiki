@@ -303,4 +303,4 @@ Native currency.
 Check out the [Holochain Compare & Contrast spreadsheet](https://docs.google.com/spreadsheets/d/1qusS2BohF0_W-vrNrIx7K1_faq8KDFoq_pCnMiSbSTc) to see and contribute to more comparisons.
 
 Here is a recent graphic chart with some different metrics by emalinus and help from @silversundragon, @giancarlo, and the crew at [Holochain Public Mattermost Compare/Contrast Channel](https://chat.holochain.net/appsup/channels/compare-contrast): 
-![](https://emaline.duckdns.org/index.php/s/SRX9lTWoRofAD1W)
+![Comparison Chart](https://emaline.duckdns.org/index.php/s/SRX9lTWoRofAD1W)
