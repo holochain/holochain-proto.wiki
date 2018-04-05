@@ -14,7 +14,7 @@
 * [What happens to data when a node leaves the network?](#what-happens-to-data-when-a-node-leaves-the-network)
 * [Should I build my coin/token on Holochain?](#should-i-build-my-cointoken-on-holochain)
 * [What does “agent-centric” mean? How is this different from “data-centric”?](#what-does-agent-centric-mean-how-is-this-different-from-data-centric)
-* [What is the TPS on Holochain?](#what-is-holochains-tps)
+* [What is the TPS on Holochain?](#what-is-the-tps-on-holochain)
 
 ***
 
