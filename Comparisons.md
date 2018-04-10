@@ -21,6 +21,7 @@
 * [Maidsafe](#maidsafe)
 * [Blockstack](#blockstack)
 * [EOS](#eos)
+* [ZeroNet](#zeronet)
 
 ***
 
@@ -38,8 +39,6 @@
 Holochain is unique in that it utilized DHTs for collective data storage (?). Holochain also has a working Alpha version with a suite of working prototype and proof-of-concept apps.
 
 ## Hashgraph
-
-`Meta status: 2`
 
 | [Website](http://hashgraph.com)  |
 |:-|
@@ -100,8 +99,6 @@ Since Blockchain grew up with it’s ONE APP being managing rival coins, everyon
 
 ## IOTA
 
-`Meta status: 2`
-
 | [Website](https://iota.org/)  |
 |:-|
 | [**White paper**]()  |
@@ -118,8 +115,6 @@ IOTA was created to provide a micro-transactional backbone to Internet of Things
 
 ## Substratum
 
-`Meta status: 3`
-
 | [Website](https://substratum.net/)  |
 |:-|
 | [**White paper**]()  |
@@ -132,8 +127,6 @@ Substratum operates more like Holo than Holochain, adding incentives to hosts of
 
 ## IPFS
 
-`Meta status: 3`
-
 | [Website](https://ipfs.io/)  |
 |:-|
 | [**White paper**]()  |
@@ -141,8 +134,6 @@ Substratum operates more like Holo than Holochain, adding incentives to hosts of
 Holochain is a platform for distributed applications. IPFS is a platform/protocol for distributed file storage. It's possible that some Holochain apps will use IPFS for large, static file storage.  The current alpha version of Holochain uses the libp2p library that underlies IPFS.  Future versions may not.
 
 ## ECSA
-
-`Meta status: 3`
 
 | [Website](https://economicspace.agency/)  |
 |:-|
@@ -155,8 +146,6 @@ Holochain is a platform for distributed applications. IPFS is a platform/protoco
 
 ## Urbit
 
-`Meta status: 3`
-
 | [Website](https://urbit.org)  |
 |:-|
 | [**White paper**]()  |
@@ -166,8 +155,6 @@ Holochain is a platform for distributed applications. IPFS is a platform/protoco
 | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
 
 ## Radix
-
-`Meta status: 3`
 
 | [Website](https://www.radixdlt.com/)  |
 |:-|
@@ -181,8 +168,6 @@ As of 3/28, Radix has not yet released its Economics White Paper that describes 
 
 ## Byteball
 
-`Meta status: 3`
-
 | [Website](https://byteball.org/)  |
 |:-|
 | [**White paper**]()  |
@@ -195,8 +180,6 @@ Byteball’s killer feature is conditional payments, whereby conditions are set 
 
 ## DAT Project
 
-`Meta status: 3`
-
 | [Website](https://datproject.org/)  |
 |:-|
 | [**White paper**]()  |
@@ -206,8 +189,6 @@ Byteball’s killer feature is conditional payments, whereby conditions are set 
 |  |  |  |  |  |  |
 
 ## DADI
-
-`Meta status: 3`
 
 | [Website](https://dadi.cloud/)  |
 |:-|
@@ -221,8 +202,6 @@ Holo’s hosting ecosystem leverages the value of the network to make usage of H
 
 ## Todachain
 
-`Meta status: 3`
-
 | [Website](https://www.todachain.com/)  |
 |:-|
 | [**White paper**]()  |
@@ -234,8 +213,6 @@ Holo’s hosting ecosystem leverages the value of the network to make usage of H
 
 ## Scuttlebutt
 
-`Meta status: 3`
-
 | [Website](https://www.scuttlebutt.nz/)  |
 |:-|
 | [**Codebase**](https://github.com/ssbc/secure-scuttlebutt)  |
@@ -245,8 +222,6 @@ Holo’s hosting ecosystem leverages the value of the network to make usage of H
 |  |  |  |  |  |  |
 
 ## Maidsafe
-
-`Meta status: 2`
 
 | [Website](https://maidsafe.net/)  |
 |:-|
@@ -270,8 +245,6 @@ Yet another? Men to women ratio of team members: Maidsafe 20:3, Holo 20:11.
 
 ## Blockstack
 
-`Meta status: 3`
-
 | [Website](https://blockstack.org)  |
 |:-|
 | [**White paper**]()  |
@@ -281,8 +254,6 @@ Yet another? Men to women ratio of team members: Maidsafe 20:3, Holo 20:11.
 | ✔ | ✔ | ✔ | ✔ | ? | ✔ |
 
 ## EOS
-
-`Meta status: 2`
 
 | [Website](http://eos.io/)  |
 |:-|
@@ -297,6 +268,17 @@ EOS is not really a potential competitor to Holo/Holochain, as it seems to be ju
 EOS uses Blockchain and a global ledger that will always have scaling issues. 
 
 Native currency.
+
+## ZeroNet
+
+| [Website](https://zeronet.io/)  |
+|:-|
+| [**Docs**](http://zeronet.readthedocs.io)  |
+
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+|  |  |  |  |  |  |
+
 
 ***
 
