@@ -1,1 +1,1 @@
-This page has been [relocated](https://developer.holochain.net/DNA_zomes) to our new documentation site.
+This page has been [relocated](https://developer.holochain.net/DNA) to our new documentation site.
