@@ -1,14 +1,14 @@
 **Please see our new documentation site at [developer.holochain.org](https://developer.holochain.org).**
 
 #### Intro
- - [Home](http://github.com/Holochain/holochain-proto/wiki)
- - [FAQ](http://github.com/Holochain/holochain-proto/wiki/FAQ)
+ - [Home](http://github.com/holochain/holochain-proto/wiki)
+ - [FAQ](http://github.com/holochain/holochain-proto/wiki/FAQ)
 
 #### External Links
- - [Go Docs API](https://godoc.org/github.com/Holochain/holochain-proto)
- - [App Development API](https://developer.holochain.org/API_reference)
- - [Sample Apps](https://github.com/Holochain)
- - [Mixins](https://github.com/Holochain/mixins)
+ - [Go Docs API](https://godoc.org/github.com/holochain/holochain-proto)
+ - [App Development API](https://developer.holochain.org/API)
+ - [Sample Apps](https://github.com/holochain)
+ - [Mixins](https://github.com/holochain/mixins)
 
 #### Holochain Core Development
  - [Roadmap](Roadmap)
