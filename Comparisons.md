@@ -110,7 +110,7 @@ Since Blockchain grew up with it’s ONE APP being managing rival coins, everyon
 
 | [Website](https://iota.org/)  |
 |:-|
-| [**White paper**]()  |
+| [**White paper**](https://iota.readme.io/docs/whitepaper)  |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -126,7 +126,7 @@ IOTA was created to provide a micro-transactional backbone to Internet of Things
 
 | [Website](https://substratum.net/)  |
 |:-|
-| [**White paper**]()  |
+| [**White paper**](https://substratum.net/wp-content/uploads/2017/12/Substratum-Whitepaper-English.pdf)  |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -138,7 +138,7 @@ Substratum operates more like Holo than Holochain, adding incentives to hosts of
 
 | [Website](https://ipfs.io/)  |
 |:-|
-| [**White paper**]()  |
+| [**White paper**](https://github.com/ipfs/papers/raw/master/ipfs-cap2pfs/ipfs-p2p-file-system.pdf)  |
 
 Holochain is a platform for distributed applications. IPFS is a platform/protocol for distributed file storage. It's possible that some Holochain apps will use IPFS for large, static file storage.  The current alpha version of Holochain uses the libp2p library that underlies IPFS.  Future versions may not.
 
@@ -146,7 +146,7 @@ Holochain is a platform for distributed applications. IPFS is a platform/protoco
 
 | [Website](https://economicspace.agency/)  |
 |:-|
-| [**White paper**]()  |
+| [**White paper**](http://community.ecsa.io/gravity-white-paper)  |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -157,7 +157,7 @@ Holochain is a platform for distributed applications. IPFS is a platform/protoco
 
 | [Website](https://urbit.org)  |
 |:-|
-| [**White paper**]()  |
+| [**White paper**](http://media.urbit.org/whitepaper.pdf)  |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -167,19 +167,19 @@ Holochain is a platform for distributed applications. IPFS is a platform/protoco
 
 | [Website](https://www.radixdlt.com/)  |
 |:-|
-| [**White paper**]()  |
+| [**White paper**](https://www.radixdlt.com/#white-papers)  |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | ✔ | ✔ | ✔ | ✔ | ✔ | ✘ |
 
-As of 3/28, Radix has not yet released its Economics White Paper that describes the incentives for running a full-node (comparable to the Holo ecosystem). Like Holochain, Radix has no native currency, but plans to have a low-volatility currency.
+As of 3/28, Radix has not yet released its Economics White Paper that describes the incentives for running a full-node (comparable to the Holo ecosystem). Like Holochain, Radix has no native currency, but plans to have a low-volatility currency. Unlike Holochain, Radix is still a consensus mechanism.
 
 ## Byteball
 
 | [Website](https://byteball.org/)  |
 |:-|
-| [**White paper**]()  |
+| [**White paper**](https://byteball.org/Byteball.pdf)  |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -191,7 +191,7 @@ Byteball’s killer feature is conditional payments, whereby conditions are set 
 
 | [Website](https://datproject.org/)  |
 |:-|
-| [**White paper**]()  |
+| [**White paper**](https://github.com/datproject/docs/blob/master/papers/dat-paper.pdf)  |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -213,28 +213,29 @@ Holo’s hosting ecosystem leverages the value of the network to make usage of H
 
 | [Website](https://www.todachain.com/)  |
 |:-|
-| [**White paper**]()  |
+| [**White paper**](https://github.com/Toufi/Whitepaper/blob/master/TODA_Summary_A_New_Protocol_Approach_V15.pdf)?  |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | ✔ | ✘ | ✘ | ✘ | ✔ | ✘ |
 
 
-## Scuttlebutt
+## Secure Scuttlebutt
 
 | [Website](https://www.scuttlebutt.nz/)  |
 |:-|
+| [**Docs**](https://ssbc.github.io/docs/) |
 | [**Codebase**](https://github.com/ssbc/secure-scuttlebutt)  |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-|  |  |  |  |  |  |
+| ✔ | ✘ | ✔ |  |  | ✔ |
 
 ## Maidsafe
 
 | [Website](https://maidsafe.net/)  |
 |:-|
-| [**White paper**]()  |
+| [**White paper**](https://github.com/maidsafe/Whitepapers/blob/master/Project-Safe.md)?  |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -256,7 +257,7 @@ Yet another? Men to women ratio of team members: Maidsafe 20:3, Holo 20:11.
 
 | [Website](https://blockstack.org)  |
 |:-|
-| [**White paper**]()  |
+| [**White paper**](https://blockstack.org/whitepaper.pdf)  |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -293,5 +294,5 @@ Native currency.
 
 Check out the [Holochain Compare & Contrast spreadsheet](https://docs.google.com/spreadsheets/d/1qusS2BohF0_W-vrNrIx7K1_faq8KDFoq_pCnMiSbSTc) to see and contribute to more comparisons.
 
-Here is a recent graphic chart with some different metrics by emalinus and help from @silversundragon, @giancarlo, and the crew at [Holochain Public Mattermost Compare/Contrast Channel](https://chat.holochain.net/appsup/channels/compare-contrast): 
+Here is a recent graphic chart with some different metrics by @emalinus and help from @silversundragon, @giancarlo, and the crew at [Holochain Public Mattermost Compare/Contrast Channel](https://chat.holochain.net/appsup/channels/compare-contrast): 
 ![Comparison chart](https://i.imgur.com/ZRi1JgJ.png)
