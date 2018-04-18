@@ -130,9 +130,11 @@ IOTA was created to provide a micro-transactional backbone to Internet of Things
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-|  |  |  |  |  |  |
+|  | ✘ |  |  |  | ? |
 
 Substratum operates more like Holo than Holochain, adding incentives to hosts of the decentralized web. Unlike Holochain, Substratum is not using its hosting ecosystem as an engine for the creation of distributed apps. They state no intention to fund, or provide tools for the creation of apps required for the anti-surveillance web (their main promise). Without having designed for flow between two crucial system components, there are unknowns around whether or not there is a market in place for such hosting. 
+
+Substratum is planned to be open sourced once it's working, but no code is visible as of 2018/04/18.
 
 ## IPFS
 
@@ -140,7 +142,7 @@ Substratum operates more like Holo than Holochain, adding incentives to hosts of
 |:-|
 | [**White paper**](https://github.com/ipfs/papers/raw/master/ipfs-cap2pfs/ipfs-p2p-file-system.pdf)  |
 
-Holochain is a platform for distributed applications. IPFS is a platform/protocol for distributed file storage. It's possible that some Holochain apps will use IPFS for large, static file storage.  The current alpha version of Holochain uses the libp2p library that underlies IPFS.  Future versions may not.
+Holochain is a platform for distributed applications. IPFS is a platform/protocol for distributed file storage. It's possible that some Holochain apps will use IPFS for large, static file storage. The current alpha version of Holochain uses the libp2p library that underlies IPFS. Future versions may not.
 
 ## ECSA
 
@@ -173,7 +175,7 @@ Holochain is a platform for distributed applications. IPFS is a platform/protoco
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | ✔ | ✔ | ✔ | ✔ | ✔ | ✘ |
 
-As of 3/28, Radix has not yet released its Economics White Paper that describes the incentives for running a full-node (comparable to the Holo ecosystem). Like Holochain, Radix has no native currency, but plans to have a low-volatility currency. Unlike Holochain, Radix is still a consensus mechanism.
+As of 2018/03/28, Radix has not yet released its Economics White Paper that describes the incentives for running a full-node (comparable to the Holo ecosystem). Like Holochain, Radix has no native currency, but plans to have a low-volatility currency. Unlike Holochain, Radix is still a consensus mechanism.
 
 ## Byteball
 
@@ -207,13 +209,13 @@ Byteball’s killer feature is conditional payments, whereby conditions are set 
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |  |  |  |  |  |  |
 
-Holo’s hosting ecosystem leverages the value of the network to make usage of Holochain apps free to end users, so that more and more people can access such applications and to incent development (since earning fuel means that one has earned web hosting). DADI’s model requires that one buy or earn tokens to use the decentralized web, recreating the high barriers of entry that Holochain circumvents and leaving no incentives for development within the network. The savings DADI touts for web companies seeking hosting on AWS, for example, is offloaded to consumers, making DADI an unlikely candidate for the many popular web services currently offered for free (e.g. Facebook, Twitter, Medium, etc.). 
+Holo’s hosting ecosystem leverages the value of the network to make usage of Holochain apps free to end users, so that more and more people can access such applications and to incent development (since earning fuel means that one has earned web hosting). DADI’s model requires that one buy or earn tokens to use the decentralized web, recreating the high barriers of entry that Holochain circumvents and leaving no incentives for development within the network. The savings DADI touts for web companies seeking hosting on AWS, for example, are offloaded to consumers, making DADI an unlikely candidate for the many popular web services currently offered for free (e.g. Facebook, Twitter, Medium, etc.). 
 
 ## Todachain
 
 | [Website](https://www.todachain.com/)  |
 |:-|
-| [**White paper**](https://github.com/Toufi/Whitepaper/blob/master/TODA_Summary_A_New_Protocol_Approach_V15.pdf)?  |
+| [**White paper**](https://github.com/Toufi/Whitepaper/blob/master/TODA_Summary_A_New_Protocol_Approach_V15.pdf)  |
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -229,7 +231,9 @@ Holo’s hosting ecosystem leverages the value of the network to make usage of H
 
 | Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| ✔ | ✘ | ✔ |  |  | ✔ |
+| ✔ | ✘ | ✔ |  | ✔ | ✔ |
+
+Secure Scuttlebutt is similar to Holochain in its underlying principles—decentralization and peer-to-peer architecture, cryptographic data integrity, open source—but is specifically for messages and feeds, not generalized for running any app like Holochain.
 
 ## Maidsafe
 
