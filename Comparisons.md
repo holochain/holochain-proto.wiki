@@ -1,4 +1,4 @@
-`this page is a draft!`
+# `this page is a draft!`
 
 **DISCLAIMER:** This page compares Holochain to various other decentralized data protocols and systems. _We can't guarantee the accuracy of claims made on this page about projects or software other than Holochain._ The purpose of this page is to further your understanding Holochain by comparing it to other projects you might already be familiar with, not to teach you about those other projects. To learn about those other projects, please review their resources instead; links to their websites and white papers are provided.
 
