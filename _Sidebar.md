@@ -11,7 +11,6 @@
  - [Mixins](https://github.com/holochain/mixins)
 
 #### Holochain Core Development
- - [Roadmap](Roadmap)
  - [Development Protocols](Development-Protocols)
  - [Documentation Protocols](Documentation-Protocols)
 
