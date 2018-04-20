@@ -22,6 +22,7 @@
 * [Blockstack](#blockstack)
 * [EOS](#eos)
 * [ZeroNet](#zeronet)
+* [Skycoin](#skycoin)
 
 ***
 
@@ -293,6 +294,15 @@ Native currency.
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |  |  |  |  |  |  |
 
+# Skycoin
+
+| [Website](https://www.skycoin.net/)  |
+|:-|
+| [**Whitepaper**](https://www.skycoin.net/downloads/#whitepapers)  |
+
+| Decentralized architecture | dApp environment | Secure hash chains | Application-level data integrity | Scaling | Open source |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+|  |  |  |  |  |  |
 
 ***
 
