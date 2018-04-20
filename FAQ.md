@@ -14,7 +14,7 @@
 * [What happens to data when a node leaves the network?](#what-happens-to-data-when-a-node-leaves-the-network)
 * [Should I build my coin/token on Holochain?](#should-i-build-my-cointoken-on-holochain)
 * [What does “agent-centric” mean? How is this different from “data-centric”?](#what-does-agent-centric-mean-how-is-this-different-from-data-centric)
-* [What is the TPS on Holochain?](#what-is-the-tps-on-holochain)
+* [What is the TPS (Transactions Per Second) on Holochain?](#what-is-the-tps-transactions-per-second-on-holochain)
 
 ***
 
@@ -217,7 +217,7 @@ Traditional blockchains are data-centric: they rely on and are built around the 
 
 Holochain is deeply agent-centric. Using tech that embodies this mindset enables vastly richer interactions and collaboration to happen through its technology while at the same time being thousands of times more efficient.
 
-### What is the TPS on Holochain?
+### What is the TPS (Transactions Per Second) on Holochain?
 
 > Holochain doesn't have a set TPS (transactions per second) like other blockchain-based or blockchain-derived projects might because there's central point through which all transactions must pass. Instead, Holochain is a generalized protocol for distributed computing.
 
